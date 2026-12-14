@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pulso Test">
+<title>Pulso — prueba del puente</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #000; color: #F5F5F7; font: 15px/1.4 -apple-system, system-ui, sans-serif; padding: env(safe-area-inset-top) 16px 40px; }
+  h1 { font-size: 24px; margin: 18px 0 4px; }
+  .sub { color: #8A8F98; font-size: 13px; margin-bottom: 16px; }
+  .card { background: #111214; border: 1px solid #1E2024; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #8A8F98; margin: 0 0 8px; }
+  button, label.btn { display: block; width: 100%; box-sizing: border-box; text-align: center; background: #3D8BFF; color: #000; font-weight: 700; font-size: 15px; border: 0; border-radius: 12px; padding: 13px; margin-top: 8px; cursor: pointer; }
+  button.sec { background: #1E2024; color: #F5F5F7; }
+  textarea { width: 100%; box-sizing: border-box; height: 90px; background: #000; color: #F5F5F7; border: 1px solid #2A2D33; border-radius: 10px; padding: 8px; font: 12px ui-monospace, monospace; }
+  .ok { color: #2BD67B; } .warn { color: #F5B940; } .err { color: #FF6B6D; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td { padding: 6px 0; border-bottom: 1px solid #1E2024; } td:last-child { text-align: right; color: #C9CCD2; }
+  #log { font: 12px ui-monospace, monospace; color: #8A8F98; white-space: pre-wrap; }
+  input[type=file] { display: none; }
+</style>
+</head>
+<body>
+<h1>Pulso · prueba del puente</h1>
+<div class="sub">Solo para comprobar cómo llegan los datos del atajo. No es la app final.</div>
+
+<div class="card">
+  <h2>Dónde estás</h2>
+  <div id="modo"></div>
+</div>
+
+<div class="card">
+  <h2>Resultado</h2>
+  <div id="estado">Todavía no llegaron datos.</div>
+  <table id="tabla"></table>
+</div>
+
+<div class="card">
+  <h2>Método B · portapapeles</h2>
+  <button id="pegar">Pegar datos del atajo</button>
+  <div style="margin-top:8px;font-size:13px;color:#8A8F98">Si el botón no funciona, pegá a mano acá y tocá "Procesar":</div>
+  <textarea id="manual" placeholder="HR|2026-12-13T20:30:00-03:00|73"></textarea>
+  <button class="sec" id="procesar">Procesar texto</button>
+</div>
+
+<div class="card">
+  <h2>Método C · archivo</h2>
+  <label class="btn" for="archivo">Elegir archivo del atajo</label>
+  <input type="file" id="archivo" accept=".txt,text/plain">
+</div>
+
+<div class="card">
+  <h2>Datos guardados</h2>
+  <button class="sec" id="borrar">Borrar datos de prueba</button>
+</div>
+
+<div class="card">
+  <h2>Registro</h2>
+  <div id="log"></div>
+</div>
+
+<script>
+(function () {
+  var KEY = 'pulso_puente_v1';
+  var logEl = document.getElementById('log');
+  function log(msg) { logEl.textContent = new Date().toLocaleTimeString() + '  ' + msg + '\n' + logEl.textContent; }
+
+  function cargar() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function guardar(db) { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { log('No se pudo guardar: ' + e.message); } }
+
+  // Formato esperado, una muestra por línea:  TIPO|FECHA_ISO|VALOR
+  function procesar(texto, metodo) {
+    if (!texto || !texto.trim()) { log(metodo + ': texto vacío'); return; }
+    var lineas = texto.replace(/\r/g, '\n').split('\n');
+    var db = cargar(), nuevas = 0, repetidas = 0, malas = 0;
+    lineas.forEach(function (l) {
+      l = l.trim(); if (!l) return;
+      var p = l.split('|');
+      if (p.length < 3) { malas++; return; }
+      var tipo = p[0].trim().toUpperCase();
+      var t = new Date(p[1].trim());
+      var v = p.slice(2).join('|').trim().replace(',', '.');
+      if (isNaN(t.getTime())) { malas++; return; }
+      var clave = tipo + '@' + t.toISOString();
+      if (!db[tipo]) db[tipo] = {};
+      if (db[tipo][clave]) { repetidas++; return; }
+      db[tipo][clave] = { t: t.getTime(), v: v };
+      nuevas++;
+    });
+    guardar(db);
+    log(metodo + ': ' + nuevas + ' nuevas, ' + repetidas + ' repetidas, ' + malas + ' líneas no reconocidas');
+    if (malas && !nuevas) log('Primeras líneas recibidas: ' + lineas.slice(0, 3).join(' / '));
+    mostrar(metodo, nuevas, malas);
+  }
+
+  function mostrar(metodo, nuevas, malas) {
+    var db = cargar(), filas = '';
+    var tipos = Object.keys(db);
+    tipos.forEach(function (tipo) {
+      var arr = Object.keys(db[tipo]).map(function (k) { return db[tipo][k].t; }).sort(function (a, b) { return a - b; });
+      var difs = [];
+      for (var i = 1; i < arr.length; i++) difs.push((arr[i] - arr[i - 1]) / 60000);
+      difs.sort(function (a, b) { return a - b; });
+      var med = difs.length ? difs[Math.floor(difs.length / 2)] : null;
+      var fmt = function (ms) { var d = new Date(ms); return d.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }); };
+      filas += '<tr><td><b>' + tipo + '</b> · ' + arr.length + ' muestras</td><td>' + fmt(arr[0]) + ' → ' + fmt(arr[arr.length - 1]) + '</td></tr>';
+      if (med !== null) filas += '<tr><td style="color:#8A8F98">intervalo típico</td><td>' + med.toFixed(1) + ' min</td></tr>';
+    });
+    document.getElementById('tabla').innerHTML = filas;
+    var est = document.getElementById('estado');
+    if (metodo) {
+      est.innerHTML = nuevas ? '<span class="ok">Llegaron ' + nuevas + ' muestras por ' + metodo + '.</span>'
+        : (malas ? '<span class="err">Llegó texto pero con un formato que no reconozco. Mirá el registro.</span>'
+                 : '<span class="warn">No hubo muestras nuevas (puede que ya estuvieran guardadas).</span>');
+    } else if (tipos.length) {
+      est.textContent = 'Datos guardados de antes:';
+    }
+  }
+
+  // Modo
+  var standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  document.getElementById('modo').innerHTML = standalone
+    ? 'Abierta como <b>app en la pantalla de inicio</b>.'
+    : 'Abierta en <b>Safari</b> (pestaña del navegador).';
+
+  // Método A: datos en la URL (#d=...)
+  if (location.hash.indexOf('#d=') === 0) {
+    var dato = '';
+    try { dato = decodeURIComponent(location.hash.slice(3)); } catch (e) { log('No pude decodificar la URL: ' + e.message); }
+    history.replaceState(null, '', location.pathname);
+    procesar(dato, 'URL (método A)');
+  } else {
+    mostrar();
+  }
+
+  // Método B: portapapeles
+  document.getElementById('pegar').addEventListener('click', function () {
+    if (!navigator.clipboard || !navigator.clipboard.readText) { log('Este navegador no permite leer el portapapeles; usá el cuadro de texto.'); return; }
+    navigator.clipboard.readText().then(function (t) { procesar(t, 'portapapeles (método B)'); })
+      .catch(function (e) { log('Portapapeles rechazado: ' + e.message + '. Usá el cuadro de texto.'); });
+  });
+  document.getElementById('procesar').addEventListener('click', function () {
+    procesar(document.getElementById('manual').value, 'texto pegado (método B)');
+  });
+
+  // Método C: archivo
+  document.getElementById('archivo').addEventListener('change', function (ev) {
+    var f = ev.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { procesar(String(r.result), 'archivo (método C)'); };
+    r.readAsText(f);
+  });
+
+  document.getElementById('borrar').addEventListener('click', function () {
+    localStorage.removeItem(KEY); document.getElementById('tabla').innerHTML = '';
+    document.getElementById('estado').textContent = 'Datos de prueba borrados.'; log('Borrado');
+  });
+})();
+</script>
+</body>
+</html>
