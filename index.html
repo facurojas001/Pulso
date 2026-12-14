@@ -26,6 +26,7 @@
 </head>
 <body>
 <h1>Pulso · prueba del puente</h1>
+<div class="sub" style="margin-top:-12px">Versión 2</div>
 <div class="sub">Solo para comprobar cómo llegan los datos del atajo. No es la app final.</div>
 
 <div class="card">
@@ -109,6 +110,8 @@
       var fmt = function (ms) { var d = new Date(ms); return d.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }); };
       filas += '<tr><td><b>' + tipo + '</b> · ' + arr.length + ' muestras</td><td>' + fmt(arr[0]) + ' → ' + fmt(arr[arr.length - 1]) + '</td></tr>';
       if (med !== null) filas += '<tr><td style="color:#8A8F98">intervalo típico</td><td>' + med.toFixed(1) + ' min</td></tr>';
+      var ult = Object.keys(db[tipo]).map(function (k) { return db[tipo][k]; }).sort(function (a, b) { return b.t - a.t; })[0];
+      filas += '<tr><td style="color:#8A8F98">último valor</td><td>' + String(ult.v).replace(/</g, '&lt;') + '</td></tr>';
     });
     document.getElementById('tabla').innerHTML = filas;
     var est = document.getElementById('estado');
@@ -127,15 +130,19 @@
     ? 'Abierta como <b>app en la pantalla de inicio</b>.'
     : 'Abierta en <b>Safari</b> (pestaña del navegador).';
 
-  // Método A: datos en la URL (#d=...)
-  if (location.hash.indexOf('#d=') === 0) {
+  // Método A: datos en la URL (#d=...). Se revisa al abrir y también si
+  // Safari reutiliza la pestaña y solo cambia el # (no recarga la página).
+  function leerHash() {
+    if (location.hash.indexOf('#d=') !== 0) return false;
     var dato = '';
     try { dato = decodeURIComponent(location.hash.slice(3)); } catch (e) { log('No pude decodificar la URL: ' + e.message); }
     history.replaceState(null, '', location.pathname);
     procesar(dato, 'URL (método A)');
-  } else {
-    mostrar();
+    return true;
   }
+  window.addEventListener('hashchange', leerHash);
+  window.addEventListener('pageshow', leerHash);
+  if (!leerHash()) mostrar();
 
   // Método B: portapapeles
   document.getElementById('pegar').addEventListener('click', function () {
