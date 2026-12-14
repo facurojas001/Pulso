@@ -3,67 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#1C2227">
 <title>Pulso</title>
 <style>
-  :root { color-scheme: dark; --bg:#000; --card:#111214; --line:#1E2024; --tx:#F5F5F7; --tx2:#8A8F98; --tx3:#C9CCD2;
-          --green:#2BD67B; --amber:#F5B940; --red:#FF4D4F; --blue:#3D8BFF; --violet:#8C7CFF; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--tx); font:15px/1.4 -apple-system,'SF Pro Text',Inter,system-ui,sans-serif;
-         -webkit-text-size-adjust:100%; padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
-  main { max-width:520px; margin:0 auto; padding:calc(14px + env(safe-area-inset-top)) 16px 16px; }
-  h1 { font-size:28px; margin:0 0 12px; }
-  .eyebrow { font-size:12px; color:var(--tx2); letter-spacing:1px; text-transform:uppercase; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:10px; }
-  .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:10px; }
-  .tile { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; display:flex; flex-direction:column; gap:2px; cursor:pointer; text-align:left; color:inherit; font:inherit; }
-  .tile .k { font-size:11px; color:var(--tx2); } .tile .v { font-size:22px; font-weight:700; font-variant-numeric:tabular-nums; }
-  .tile .s { font-size:10px; color:var(--tx2); } .u { font-size:12px; font-weight:500; color:var(--tx2); }
-  .rings { display:flex; justify-content:space-between; margin:4px 0 14px; }
-  .ring { display:flex; flex-direction:column; align-items:center; gap:4px; width:31%; cursor:pointer; background:none; border:0; color:inherit; font:inherit; padding:0; }
-  .ring .n { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; }
-  .ring .lbl { font-size:13px; font-weight:600; } .ring .q { font-size:11px; color:var(--tx2); text-align:center; }
-  .tag { display:inline-block; font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:4px; }
-  .muted { color:var(--tx2); } .small { font-size:12px; } .center { text-align:center; }
-  .row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); }
-  .row:last-child { border-bottom:0; }
-  button.btn { display:block; width:100%; background:var(--blue); color:#000; font:700 15px/1 inherit; font-family:inherit; border:0; border-radius:12px; padding:14px; cursor:pointer; }
-  button.btn.sec { background:#1E2024; color:var(--tx); } button.btn.danger { background:#2A1214; color:#FF6B6D; }
-  button.pill { background:var(--blue); color:#000; font-weight:700; font-size:14px; border:0; border-radius:22px; padding:0 16px; height:40px; cursor:pointer; font-family:inherit; }
-  nav { position:fixed; left:0; right:0; bottom:0; background:#0A0A0B; border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(5,1fr);
-        padding:8px 0 calc(8px + env(safe-area-inset-bottom)); z-index:5; }
-  nav button { background:none; border:0; color:var(--tx2); display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10px; cursor:pointer; font-family:inherit; }
-  nav button.on { color:var(--tx); }
-  .sheet-bg { position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; z-index:10; align-items:flex-end; justify-content:center; }
-  .sheet-bg.on { display:flex; }
-  .sheet { background:#16171A; border-radius:18px 18px 0 0; padding:18px 18px calc(18px + env(safe-area-inset-bottom)); width:100%; max-width:520px; max-height:88vh; overflow:auto; }
-  .sheet h2 { margin:0 0 8px; font-size:20px; }
-  label.f { display:block; font-size:12px; color:var(--tx2); margin:10px 0 4px; }
-  input, select, textarea { width:100%; background:#000; color:var(--tx); border:1px solid #2A2D33; border-radius:10px; padding:11px; font:16px inherit; font-family:inherit; }
-  input[type=range] { padding:0; }
-  .bars { display:flex; align-items:flex-end; gap:6px; height:64px; }
-  .bars div { flex:1; border-radius:4px; min-height:2px; }
-  .days { display:flex; justify-content:space-between; font-size:10px; color:var(--tx2); margin-top:4px; }
-  .day-nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
-  .day-nav button { background:#1E2024; border:0; color:var(--tx); width:40px; height:40px; border-radius:20px; font-size:18px; cursor:pointer; }
-  .hint { background:#15130C; border:1px solid #3A3015; color:#E8D6A6; border-radius:12px; padding:10px 12px; font-size:13px; margin-bottom:10px; }
-  .ok { color:var(--green); } .warn { color:var(--amber); } .bad { color:#FF6B6D; }
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: #12171B; }
+  body { margin: 0; min-height: 100vh; background: linear-gradient(180deg, #232A30 0%, #1A2025 45%, #13181C 100%) fixed; color: #fff;
+         font: 15px/1.4 -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; -webkit-text-size-adjust: 100%; padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+  main { max-width: 520px; margin: 0 auto; padding: calc(8px + env(safe-area-inset-top)) 16px 16px; }
+  button { font-family: inherit; color: inherit; }
+  small { font-size: .55em; }
+  .muted { color: #8E979F; } .small { font-size: 12px; } .center { text-align: center; }
+  .cap { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: #C9CED3; text-transform: uppercase; margin: 4px 2px 8px; }
+  .row2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .row2 .muted, .cap.row2 span:last-child { color: #8E979F; }
+  header.top { display: flex; align-items: center; justify-content: space-between; height: 52px; margin-bottom: 4px; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; border: 0; background: #3A4148; font-weight: 700; cursor: pointer; }
+  .datepill { display: flex; align-items: center; background: #2B3238; border-radius: 18px; height: 34px; font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+  .datepill span { padding: 0 6px; min-width: 70px; text-align: center; }
+  .datepill button { background: none; border: 0; width: 40px; height: 34px; font-size: 22px; cursor: pointer; }
+  .datepill button[disabled] { opacity: .3; }
+  .sync { display: flex; align-items: center; gap: 5px; color: #8E979F; font-size: 11px; text-decoration: none; min-width: 36px; justify-content: flex-end; }
+  .ttl { font-size: 14px; font-weight: 700; letter-spacing: 1.5px; }
+  .tabs { display: flex; justify-content: space-between; margin: 0 2px 14px; }
+  .tabs button { background: none; border: 0; font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #8E979F; padding: 8px 2px; border-bottom: 2px solid transparent; cursor: pointer; }
+  .tabs button.on { color: #fff; border-bottom-color: #fff; }
+  .dials { display: flex; justify-content: space-between; margin: 6px 0 14px; }
+  .dialb { background: none; border: 0; padding: 0; width: 32%; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; }
+  .dv { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
+  .dv small { font-size: 14px; }
+  .dl { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; display: flex; align-items: center; gap: 3px; }
+  .card { background: #262D33; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .card.flash { font-weight: 600; } .ok { color: #16D66B; } .warn { color: #F5C518; } .bad { color: #FF6B6D; }
+  .card.live { display: flex; justify-content: space-between; align-items: center; border: 1px solid #2F8CF6; }
+  .btnsm { background: #2F8CF6; color: #fff; border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+  .insight { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; }
+  .ititle { font-size: 16px; font-weight: 600; margin-bottom: 4px; } .itext { font-size: 14px; color: #C9CED3; }
+  .chk { background: #3A4148; border: 0; border-radius: 8px; width: 30px; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-weight: 700; cursor: pointer; flex: none; }
+  .chk small { font-size: 12px; color: #C9CED3; }
+  h2.sec { font-size: 24px; margin: 18px 2px 10px; font-weight: 600; }
+  .act { display: flex; align-items: center; gap: 12px; background: #323A41; border-radius: 10px; padding: 6px 12px 6px 6px; margin-bottom: 8px; cursor: pointer; }
+  .pillv { display: flex; align-items: center; gap: 8px; min-width: 96px; height: 44px; border-radius: 8px; padding: 0 12px; justify-content: center; color: #fff; }
+  .pillv b { font-size: 19px; font-variant-numeric: tabular-nums; }
+  .aname { flex: 1; font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+  .atimes { display: flex; flex-direction: column; align-items: flex-end; font-size: 11px; color: #C9CED3; border-right: 2px solid #8E979F; padding-right: 8px; line-height: 1.5; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .ghost { background: #323A41; border: 0; border-radius: 10px; padding: 14px 8px; font-size: 11px; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
+  .tonight { display: flex; align-items: center; justify-content: space-between; padding: 6px 4px 0; }
+  .tonight div { display: flex; flex-direction: column; align-items: center; } .tonight b { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tonight small { font-size: 10px; letter-spacing: 1px; color: #8E979F; font-weight: 700; margin-top: 2px; } .dash { flex: 1; border-top: 2px dashed #4B555E; margin: 0 12px 18px; }
+  .jstrip { display: flex; justify-content: space-between; }
+  .jstrip span { display: flex; flex-direction: column; align-items: center; gap: 6px; font-weight: 700; } .jstrip small { font-size: 11px; color: #8E979F; }
+  .jstrip i, .jdays i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #4B555E; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 12px; }
+  i.done { background: #16D66B; border-color: #16D66B; color: #0B2A16; }
+  .stats { margin-bottom: 12px; }
+  .srow { display: flex; align-items: center; background: #262D33; border-radius: 12px; padding: 14px; margin-bottom: 8px; gap: 10px; }
+  .sic { color: #8E979F; display: flex; } .slbl { flex: 1; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+  .sval { display: flex; flex-direction: column; align-items: flex-end; position: relative; padding-right: 14px; }
+  .sval b { font-size: 24px; font-variant-numeric: tabular-nums; } .sval small { font-size: 12px; color: #8E979F; }
+  .ar { position: absolute; right: 0; top: 4px; font-size: 9px; }
+  .hero { display: flex; flex-direction: column; align-items: center; margin: 6px 0 10px; }
+  .hero .big { font-size: 64px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -1px; }
+  .hero .big small { font-size: 26px; }
+  .pair { display: flex; justify-content: space-between; width: 100%; margin-top: 18px; }
+  .pair div { display: flex; flex-direction: column; align-items: center; gap: 6px; } .pair b { font-size: 34px; font-variant-numeric: tabular-nums; }
+  .tagp { border: 1.5px solid; border-radius: 14px; padding: 3px 10px; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+  .lead { margin: 6px 2px 16px; } .lead b { font-size: 16px; } .lead p { margin: 4px 0 0; color: #C9CED3; font-size: 14px; }
+  .stage { margin: 10px 0 12px; } .stage .row2 { font-size: 13px; margin-bottom: 6px; }
+  .sbar { position: relative; height: 14px; border-radius: 4px; background: repeating-linear-gradient(135deg, #2E353B 0 4px, #262D33 4px 8px); }
+  .sbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; } .sbar em { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #fff; }
+  .axis { display: flex; justify-content: space-between; font-size: 10px; color: #8E979F; margin-top: 4px; }
+  .seg { display: flex; background: #2B3238; border-radius: 10px; padding: 3px; } .seg button { background: none; border: 0; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 13px; color: #8E979F; cursor: pointer; }
+  .seg button.on { background: #4B555E; color: #fff; }
+  .tbars { display: flex; align-items: flex-end; height: 200px; }
+  .tb { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; }
+  .tb span { font-size: 11px; font-weight: 700; margin-bottom: 3px; white-space: nowrap; } .tb i { width: 100%; border-radius: 3px 3px 0 0; display: block; }
+  .dist { display: flex; height: 10px; border-radius: 3px; overflow: hidden; gap: 2px; margin-bottom: 8px; } .dist i { display: block; }
+  .jdays { display: flex; gap: 6px; overflow-x: auto; }
+  .jdays button { flex: 1; background: #262D33; border: 1px solid transparent; border-radius: 22px; padding: 10px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; min-width: 42px; }
+  .jdays button.on { border-color: #fff; } .jdays small { font-size: 10px; color: #8E979F; } .jdays b { font-size: 17px; }
+  .jq { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 2px; border-bottom: 1px solid #2E353B; font-size: 15px; }
+  .yn { display: flex; gap: 6px; flex: none; } .yn button { width: 44px; height: 44px; border-radius: 8px; border: 0; background: #323A41; font-size: 16px; cursor: pointer; }
+  .yn button.on.yes { background: #16D66B; color: #0B2A16; } .yn button.on.no { background: #FF3B30; }
+  select, input { width: 100%; background: #1A1F23; color: #fff; border: 1px solid #3A4148; border-radius: 10px; padding: 12px; font: 16px inherit; font-family: inherit; }
+  input[type=range] { padding: 0; }
+  label.f { display: block; font-size: 12px; color: #8E979F; margin: 10px 0 4px; }
+  .btn { display: block; width: 100%; background: #fff; color: #12171B; border: 0; border-radius: 12px; padding: 14px; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .btn.sec { background: #323A41; color: #fff; } .btn.danger { background: #3A1E21; color: #FF6B6D; }
+  #fab { position: fixed; right: max(16px, calc(50% - 244px)); bottom: calc(88px + env(safe-area-inset-bottom)); width: 54px; height: 54px; border-radius: 50%; background: #fff; color: #12171B;
+         border: 0; font-size: 30px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,.5); z-index: 6; cursor: pointer; }
+  #nav { position: fixed; left: 0; right: 0; bottom: 0; background: #1A1F23; border-top: 1px solid #2B3238; display: grid; grid-template-columns: repeat(4, 1fr);
+         padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); z-index: 5; }
+  #nav button { background: none; border: 0; color: #8E979F; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; cursor: pointer; }
+  #nav button.on { color: #fff; }
+  .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; z-index: 10; align-items: flex-end; justify-content: center; }
+  .sheet-bg.on { display: flex; }
+  .sheet { background: #20262B; border-radius: 18px 18px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); width: 100%; max-width: 520px; max-height: 88vh; overflow: auto; }
+  .sheet h2 { margin: 0 0 8px; font-size: 20px; } .sheet .srow { background: #2B3238; }
 </style>
 </head>
 <body>
 <main id="app"></main>
-
+<button id="fab" aria-label="Agregar">＋</button>
 <nav id="nav" aria-label="Secciones">
-  <button data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-  <button data-tab="activity"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Activity</button>
-  <button data-tab="recovery"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.4 8.8 11.4 8.8 11.4s8.8-6 8.8-11.4z"/></svg>Recovery</button>
-  <button data-tab="sleep"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Sleep</button>
-  <button data-tab="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</button>
+  <button data-view="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+  <button data-view="trends"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Tendencias</button>
+  <button data-view="journal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Diario</button>
+  <button data-view="more"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Más</button>
 </nav>
-
 <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
-
-<!-- ===================== MOTOR DE CÁLCULO (sin interfaz) ===================== -->
 <script id="engine">
 var Engine = (function () {
   var MIN = 60000, HOUR = 3600000, DAY = 86400000;
@@ -265,9 +314,9 @@ var Engine = (function () {
       if (prev && prev.strain && st.length >= 7) {
         var zl = zOf(prev.strain, st, 1.5);
         R = wR * -zr.z + wS * zs.z + wL * -zl.z;
-        factors.push({ name: 'Strain de ayer', val: prev.strain.toFixed(1), base: zl.base.toFixed(1), w: wL, pts: 25 * wL * -zl.z });
+        factors.push({ name: 'Esfuerzo de ayer', val: prev.strain.toFixed(1), base: zl.base.toFixed(1), w: wL, pts: 25 * wL * -zl.z });
       } else {
-        wR = 0.625; wS = 0.375; R = wR * -zr.z + wS * zs.z; D.recNote = 'Sin Strain de ayer: se calculó con FC y sueño.';
+        wR = 0.625; wS = 0.375; R = wR * -zr.z + wS * zs.z; D.recNote = 'Sin esfuerzo de ayer: se calculó con FC y sueño.';
       }
       factors.unshift({ name: 'Sueño (rendimiento)', val: Math.round(D.sp) + ' %', base: Math.round(zs.base) + ' %', w: wS, pts: 25 * wS * zs.z });
       factors.unshift({ name: 'FC en reposo', val: D.rhr.toFixed(0) + ' lpm', base: zr.base.toFixed(0) + ' lpm', w: wR, pts: 25 * wR * -zr.z });
@@ -307,17 +356,15 @@ var Engine = (function () {
 
   return { parse: parse, compute: compute, insights: insights, dayKey: dayKey, dayStart: dayStart, addDays: addDays, fmtH: fmtH, stage: stage };
 })();
-</script>
-
-<!-- ===================== INTERFAZ ===================== -->
-<script>
+</script><script>
 (function () {
   var KEY = 'pulso_v1';
   function load() {
     var s; try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { s = null; }
-    s = s || { hr: {}, sl: {}, wk: [], cfg: { age: 17, sex: 'm', hrmax: '', sleepBase: 9 }, imports: [] };
+    s = s || { hr: {}, sl: {}, wk: [], cfg: { age: 17, sex: 'm', hrmax: '', sleepBase: 9, wake: '07:00', name: '' }, imports: [] };
     s.hr = s.hr || {}; s.sl = s.sl || {}; s.wk = s.wk || []; s.cfg = s.cfg || {}; s.imports = s.imports || [];
-    // Trae los datos que quedaron de la página de prueba (una sola vez)
+    s.journal = s.journal || {}; s.dismissed = s.dismissed || {};
+    if (!s.cfg.wake) s.cfg.wake = '07:00';
     if (!s.migrated) {
       try {
         var old = JSON.parse(localStorage.getItem('pulso_puente_v1') || '{}'), lines = [];
@@ -329,279 +376,465 @@ var Engine = (function () {
     }
     return s;
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('No se pudo guardar: ' + e.message); } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { flash = { cls: 'bad', text: 'No se pudo guardar: ' + e.message }; } }
 
-  var S = load(), R = null, tab = 'home', day = Engine.dayKey(Date.now()), flash = null;
+  var S = load(), R = null, view = 'home', tab = 'overview', day = Engine.dayKey(Date.now()), flash = null;
+  var trend = { metric: 'rec', range: 7 };
+  function today() { return Engine.dayKey(Date.now()); }
   function recompute() { R = Engine.compute(S, S.cfg); }
 
-  // Importar desde el atajo (#d=...), también si Safari reutiliza la pestaña
   function readHash() {
     if (location.hash.indexOf('#d=') !== 0) return;
     var txt = ''; try { txt = decodeURIComponent(location.hash.slice(3)); } catch (e) { flash = { cls: 'bad', text: 'No se pudo leer lo que mandó el atajo.' }; }
     history.replaceState(null, '', location.pathname);
     if (txt) {
       var r = Engine.parse(txt, S);
-      S.imports.unshift({ at: Date.now(), hr: r.hr, sl: r.sl, dup: r.dup, bad: r.bad }); S.imports = S.imports.slice(0, 20);
-      save();
+      S.imports.unshift({ at: Date.now(), hr: r.hr, sl: r.sl, dup: r.dup, bad: r.bad }); S.imports = S.imports.slice(0, 20); save();
       flash = r.hr || r.sl ? { cls: 'ok', text: 'Sincronizado: ' + r.hr + ' mediciones de FC y ' + r.sl + ' tramos de sueño nuevos.' }
-        : (r.bad ? { cls: 'bad', text: 'Llegaron datos con un formato que no reconozco: ' + esc(r.badSample[0] || '') }
-                 : { cls: 'warn', text: 'Sincronizado: no había datos nuevos.' });
+        : (r.bad ? { cls: 'bad', text: 'Llegaron datos con un formato que no reconozco: ' + esc(r.badSample[0] || '') } : { cls: 'warn', text: 'Sincronizado: no había datos nuevos.' });
     }
-    day = Engine.dayKey(Date.now()); tab = 'home'; recompute(); render();
+    day = today(); view = 'home'; tab = 'overview'; recompute(); render();
   }
   window.addEventListener('hashchange', readHash);
 
-  // ---------- utilidades de dibujo ----------
+  // ---------- utilidades ----------
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function f1(x) { return x === null || x === undefined ? '—' : x.toFixed(1).replace('.', ','); }
-  function f0(x) { return x === null || x === undefined ? '—' : String(Math.round(x)); }
-  function hm(h) { if (h === null || h === undefined) return '—'; var m = Math.round(h * 60); return Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0'); }
+  function f1(x) { return x === null || x === undefined || isNaN(x) ? '—' : x.toFixed(1).replace('.', ','); }
+  function f0(x) { return x === null || x === undefined || isNaN(x) ? '—' : String(Math.round(x)); }
+  function hm(h) { if (h === null || h === undefined || isNaN(h)) return '—'; var m = Math.round(h * 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); }
   function clock(ms) { var d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
-  function recColor(v) { return v === null ? '#2A2D33' : v >= 67 ? '#2BD67B' : v >= 34 ? '#F5B940' : '#FF4D4F'; }
-  function ring(size, frac, color, center, label, sub, info) {
-    var r = size / 2 - 6, c = 2 * Math.PI * r, d = Math.max(0, Math.min(1, frac || 0)) * c;
-    return '<button class="ring" data-info="' + info + '"><div style="position:relative;width:' + size + 'px;height:' + size + 'px"><svg width="' + size + '" height="' + size + '" aria-hidden="true">' +
-      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="#1E2024" stroke-width="7"/>' +
-      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + d.toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')"/></svg>' +
-      '<div class="n">' + center + '</div></div><div class="lbl">' + label + '</div><div class="q">' + sub + '</div></button>';
-  }
-  function tile(k, v, s, info, sCls) { return '<button class="tile" data-info="' + (info || '') + '"><span class="k">' + k + '</span><span class="v">' + v + '</span><span class="s ' + (sCls || '') + '">' + s + '</span></button>'; }
-  function bars7(getter, color, relative) {
-    var html = '<div class="bars">', labels = '<div class="days">', vals = [], keys = [];
-    for (var i = 6; i >= 0; i--) { var k = Engine.addDays(day, -i); keys.push(k); vals.push(R && R.days[k] ? getter(R.days[k]) : null); }
-    var max = Math.max.apply(null, vals.map(function (v) { return v || 0; }).concat([1]));
-    var real = vals.filter(function (v) { return v !== null; }), lo = relative && real.length ? Math.min.apply(null, real) - 3 : 0;
-    vals.forEach(function (v, i) {
-      var col = typeof color === 'function' ? color(v) : color;
-      html += '<div title="' + (v === null ? 'sin dato' : f1(v)) + '" style="height:' + (v === null ? 2 : Math.max(4, 100 * (v - lo) / Math.max(1, max - lo))) + '%;background:' + (v === null ? '#2A2D33' : col) + ';opacity:' + (keys[i] === day ? 1 : .75) + '"></div>';
-      labels += '<span>' + 'DLMMJVS'[new Date(Engine.dayStart(keys[i])).getDay()] + '</span>';
-    });
-    return html + '</div>' + labels + '</div>';
-  }
-  function dayNav(title) {
-    var label = day === Engine.dayKey(Date.now()) ? 'Hoy' : new Date(Engine.dayStart(day)).toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'short' });
-    return '<div class="day-nav"><button data-nav="-1" aria-label="Día anterior">‹</button><div class="center"><div class="eyebrow">' + title + '</div><div style="font-size:22px;font-weight:700">' + label + '</div></div>' +
-      '<button data-nav="1" aria-label="Día siguiente"' + (day >= Engine.dayKey(Date.now()) ? ' disabled style="opacity:.3"' : '') + '>›</button></div>';
-  }
-  function hrChart(D) {
-    if (!D || !D.hr.length) return '<div class="muted small center" style="padding:24px 0">Sin mediciones de FC este día.</div>';
-    var d0 = Engine.dayStart(D.key), W = 320, H = 90, pts = '';
-    D.hr.forEach(function (x) { var X = (x[0] - d0) / 86400000 * W, Y = H - 4 - (x[1] - 40) / (Math.max(160, D.hrMax) - 40) * (H - 8); pts += X.toFixed(1) + ',' + Math.max(2, Y).toFixed(1) + ' '; });
-    var wins = D.wk.map(function (w) { var a = (w.start - d0) / 86400000 * W, b = w.dur * 60000 / 86400000 * W; return '<rect x="' + a.toFixed(1) + '" y="0" width="' + Math.max(2, b).toFixed(1) + '" height="' + H + '" fill="#3D8BFF" opacity=".15"/>'; }).join('');
-    return '<svg width="100%" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Frecuencia cardíaca del día">' + wins +
-      '<polyline fill="none" stroke="#3D8BFF" stroke-width="1.5" points="' + pts + '"/></svg><div class="days"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>';
-  }
+  function recColor(v) { return v === null || v === undefined ? '#3A4148' : v >= 67 ? '#16D66B' : v >= 34 ? '#F5C518' : '#FF3B30'; }
+  var SLEEP = '#7FA4C0', STRAIN = '#2F8CF6';
+  function D() { return R && R.days[day] ? R.days[day] : null; }
+  function daysBack(n, from) { var out = []; for (var i = n - 1; i >= 0; i--) { var k = Engine.addDays(from || day, -i); out.push(R && R.days[k] ? R.days[k] : { key: k, empty: true }); } return out; }
+  function med(a) { a = a.filter(function (x) { return x !== null && x !== undefined && !isNaN(x); }).sort(function (x, y) { return x - y; }); if (!a.length) return null; var m = Math.floor(a.length / 2); return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
+  function prev30(get) { var a = []; for (var i = 1; i <= 30; i++) { var k = Engine.addDays(day, -i); if (R && R.days[k]) { var v = get(R.days[k]); if (v !== null && v !== undefined && !isNaN(v)) a.push(v); } } return a; }
+  function avg(a) { a = a.filter(function (x) { return x !== null && x !== undefined && !isNaN(x); }); return a.length ? a.reduce(function (s, x) { return s + x; }, 0) / a.length : null; }
+  function eff(Dd) { var n = Dd && Dd.night; if (!n) return null; return 100 * n.asleepMs / (n.asleepMs + n.awakeMs); }
+  function awakeHr(Dd) { if (!Dd || !Dd.hr.length) return []; var n = Dd.night; return Dd.hr.filter(function (x) { return !n || x[0] < n.sleepStart || x[0] > n.sleepEnd; }); }
+  function zoneSplit(days) { var lo = 0, hi = 0; days.forEach(function (x) { if (x.zonesMin) { lo += x.zonesMin[0] + x.zonesMin[1] + x.zonesMin[2]; hi += x.zonesMin[3] + x.zonesMin[4]; } }); return [lo, hi]; }
+  function minToHm(m) { m = Math.round(m || 0); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); }
 
-  // ---------- pantallas ----------
-  var V = {};
-  V.home = function () {
-    var D = R && R.days[day];
-    if (!D) return '<h1>Pulso</h1>' + emptyState();
-    var ins = Engine.insights(R, day);
-    var recTxt = D.rec !== null ? f0(D.rec) : '—', recSub = D.rec !== null ? 'sin HRV · calculado' : (D.recState === 'calibrando' ? 'calibrando ' + D.calib + '/14' : 'datos insuficientes');
-    var h = dayNav('Resumen');
-    h += '<div class="rings">' +
-      ring(96, D.rec !== null ? D.rec / 100 : 0, recColor(D.rec), recTxt, 'Recovery', recSub, 'recovery') +
-      ring(96, D.strain ? D.strain / 21 : 0, '#3D8BFF', D.strain ? f1(D.strain) : '—', 'Strain', 'de 21 · estimado', 'strain') +
-      ring(96, D.sleepScore !== null ? D.sleepScore / 100 : 0, '#8C7CFF', D.sleepScore !== null ? f0(D.sleepScore) : '—', 'Sleep', D.reg === null && D.sleepScore !== null ? 'sin regularidad aún' : 'de 100 · calculado', 'sleep') + '</div>';
-    var last = D.lastHr;
-    h += '<div class="grid2">' +
-      tile('FC actual' + (last ? ' · ' + clock(last[0]) : ''), last ? last[1] + ' <span class="u">lpm</span>' : '—', last ? 'medido' : 'sin datos', 'fcnow') +
-      tile('FC en reposo', D.rhr ? f0(D.rhr) + ' <span class="u">lpm</span>' : '—', D.rhr ? (D.baseRhr && D.calib >= 7 ? (D.rhr - D.baseRhr >= 0 ? '+' : '') + f0(D.rhr - D.baseRhr) + ' vs tu base · calculado' : 'calculado · noche') : esc(D.rhrInfo), 'rhr', D.rhr && D.baseRhr && D.calib >= 7 ? (D.rhr <= D.baseRhr ? 'ok' : 'warn') : '') +
-      tile('HRV', '<span style="font-size:15px;color:#8A8F98">No disponible</span>', 'tu pulsera no lo envía', 'hrv') +
-      tile('Sueño', D.T !== null ? hm(D.T) : '—', D.T !== null ? 'necesidad ' + hm(D.need) + ' · estimado' : 'sin noche registrada', 'sleep') +
-      tile('Calorías activas', '—', 'falta sumarlas al atajo', 'cal') +
-      tile('Pasos', '—', 'falta sumarlos al atajo', 'steps') + '</div>';
-    ins.slice(0, 3).forEach(function (x) { h += '<div class="card"><span class="tag" style="color:' + (x.type === 'Recomendación' ? '#3D8BFF' : x.type === 'Aviso' ? '#F5B940' : '#8C7CFF') + '">' + x.type + '</span><div>' + esc(x.text) + '</div></div>'; });
-    h += '<div class="small muted center">' + (R.lastHr ? 'Último dato de Salud ' + clock(R.lastHr[0]) : '') + (S.imports[0] ? ' · sincronizado ' + clock(S.imports[0].at) : '') + '</div>';
-    return h;
+  // ---------- piezas visuales ----------
+  function dial(size, stroke, frac, color, inner, track) {
+    var r = (size - stroke) / 2, c = 2 * Math.PI * r, d = Math.max(0, Math.min(1, frac || 0)) * c;
+    return '<div style="position:relative;width:' + size + 'px;height:' + size + 'px;margin:0 auto"><svg width="' + size + '" height="' + size + '" aria-hidden="true">' +
+      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + (track || '#353C43') + '" stroke-width="' + stroke + '"/>' +
+      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + d.toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')"/></svg>' +
+      '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">' + inner + '</div></div>';
+  }
+  function pct(v) { return v === null || v === undefined ? '<span class="dv">—</span>' : '<span class="dv">' + f0(v) + '<small>%</small></span>'; }
+  function arrow(v, base, lowerIsBetter) {
+    if (v === null || base === null || v === undefined || base === undefined) return '';
+    if (Math.abs(v - base) < 1e-9) return '<span class="ar" style="color:#8E979F">•</span>';
+    var up = v > base, good = lowerIsBetter ? !up : up;
+    return '<span class="ar" style="color:' + (good ? '#16D66B' : '#F5A623') + '">' + (up ? '▲' : '▼') + '</span>';
+  }
+  function statRow(icon, label, val, base, lowerBetter, rawV, rawB) {
+    return '<div class="srow"><span class="sic">' + icon + '</span><span class="slbl">' + label + '</span><span class="sval"><b>' + val + '</b>' + arrow(rawV, rawB, lowerBetter) + '<small>' + (base || '—') + '</small></span></div>';
+  }
+  var IC = {
+    moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
+    heart: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.4 8.8 11.4 8.8 11.4s8.8-6 8.8-11.4z"/></svg>',
+    pulse: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
+    clock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    bars: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+    load: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/></svg>',
+    chev: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 6l6 6-6 6"/></svg>',
+    sync: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>',
+    run: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="4" r="2"/><path d="M8 21l3-6 3 2v5M6 12l3-3 4 1 3 4h3"/></svg>',
+    lift: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg>',
+    ball: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="9" ry="6" transform="rotate(-35 12 12)"/><path d="M9 15l6-6M10 11l3 3"/></svg>'
   };
-
-  V.activity = function () {
-    var D = R && R.days[day];
-    var h = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h1 style="margin:0">Activity</h1><button class="pill" data-act="add">+ Registrar</button></div>';
-    h += dayNav('Esfuerzo');
-    if (!D) return h + emptyState();
-    h += '<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><div><span style="font-size:34px;font-weight:700;color:#3D8BFF">' + (D.strain ? f1(D.strain) : '—') + '</span> <span class="small muted">Strain · estimado</span></div>' +
-      '<span class="small muted">' + (D.baseStrain ? 'base ' + f1(D.baseStrain) : '') + '</span></div>' + hrChart(D) + '</div>';
-    var tot = D.zonesMin.reduce(function (a, b) { return a + b; }, 0);
-    h += '<div class="card"><div class="small muted" style="margin-bottom:6px">Tiempo en zonas · aproximado (FC cada ~5 min)</div>';
-    if (tot > 0) {
-      var cols = ['#1F3A66', '#2D5FA8', '#3D8BFF', '#F5B940', '#FF4D4F'];
-      h += '<div style="display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px">' + D.zonesMin.map(function (m, i) { return m > 0 ? '<div style="flex:' + m + ';background:' + cols[i] + '"></div>' : ''; }).join('') + '</div>';
-      h += '<div class="days" style="margin-top:6px">' + D.zonesMin.map(function (m, i) { return '<span>Z' + (i + 1) + ' ' + Math.round(m) + '′</span>'; }).join('') + '</div>';
-    } else h += '<div class="small muted">Sin tiempo por encima del 50 % de tu FC máxima.</div>';
-    h += '</div>';
-    h += '<div class="eyebrow" style="margin:12px 0 6px">Entrenamientos del día</div>';
-    if (!D.wk.length) h += '<div class="card muted small">Sin entrenamientos registrados. La pulsera no los manda a Salud, así que se cargan con "+ Registrar".</div>';
-    D.wk.forEach(function (w) {
-      h += '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div style="font-weight:600">' + esc(w.type) + '</div><div class="small muted">' + clock(w.start) + ' · ' + w.dur + ' min · RPE ' + w.rpe + (w.notes ? ' · ' + esc(w.notes) : '') + '</div>' +
-        '<button data-del="' + w.id + '" style="background:none;border:0;color:#FF6B6D;font-size:12px;padding:6px 0;cursor:pointer;font-family:inherit">Borrar</button></div>' +
-        '<div style="text-align:right"><div style="font-size:20px;font-weight:700;color:#3D8BFF">' + f1(w.strain) + '</div><div class="small muted">' + (w.fromHr ? 'por FC' : 'por RPE') + '</div></div></div>';
+  function wkIcon(t) { return /rugby/i.test(t) ? IC.ball : /gimnasio|fuerza/i.test(t) ? IC.lift : IC.run; }
+  function actRow(color, icon, val, name, t1, t2, attrs) {
+    return '<div class="act" ' + (attrs || '') + '><span class="pillv" style="background:' + color + '">' + icon + '<b>' + val + '</b></span><span class="aname">' + name + '</span><span class="atimes"><span>' + t2 + '</span><span>' + t1 + '</span></span></div>';
+  }
+  function activities(Dd) {
+    var h = '';
+    if (Dd && Dd.night) { var n = Dd.night; h += actRow(SLEEP, IC.moon, hm(Dd.T), 'SUEÑO', clock(n.sleepStart), clock(n.sleepEnd), 'data-go="sleep"'); }
+    (Dd ? Dd.naps : []).forEach(function (n) { h += actRow('#5E7F97', IC.moon, hm(n.asleepMs / 3600000), 'SIESTA', clock(n.sleepStart), clock(n.sleepEnd)); });
+    (Dd ? Dd.wk : []).slice().sort(function (a, b) { return a.start - b.start; }).forEach(function (w) {
+      h += actRow(STRAIN, wkIcon(w.type), f1(w.strain), esc(w.type.toUpperCase()), clock(w.start), clock(w.start + w.dur * 60000), 'data-wk="' + w.id + '"');
     });
-    h += '<div class="card"><div style="display:flex;justify-content:space-between" class="small"><span class="muted">Strain · 7 días</span><span class="' + (D.acwr && D.acwr > 1.5 ? 'warn' : 'muted') + '">' + (D.acwr ? 'Carga aguda/crónica ' + f1(D.acwr) : 'carga aguda/crónica: faltan 28 días') + '</span></div>' + bars7(function (x) { return x.strain; }, '#3D8BFF') + '</div>';
-    return h;
-  };
+    return h || '<div class="muted small" style="padding:6px 2px">Sin actividades registradas este día.</div>';
+  }
+  function hrLine(points, x0, x1, H, color, yMin, yMax, labels) {
+    if (!points.length) return '<div class="muted small center" style="padding:20px 0">Sin mediciones de FC.</div>';
+    var W = 320, p = '';
+    points.forEach(function (x) { var X = (x[0] - x0) / (x1 - x0) * W, Y = H - 6 - (x[1] - yMin) / (yMax - yMin) * (H - 12); p += X.toFixed(1) + ',' + Math.max(2, Math.min(H - 2, Y)).toFixed(1) + ' '; });
+    var grid = ''; [0.25, 0.5, 0.75].forEach(function (g) { grid += '<line x1="0" x2="' + W + '" y1="' + (H * g) + '" y2="' + (H * g) + '" stroke="#2E353B" stroke-width="1"/>'; });
+    return '<svg width="100%" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Frecuencia cardíaca">' + grid + '<polyline fill="none" stroke="' + color + '" stroke-width="1.4" points="' + p + '"/></svg>' +
+      '<div class="axis">' + labels.map(function (l) { return '<span>' + l + '</span>'; }).join('') + '</div>';
+  }
 
-  V.recovery = function () {
-    var D = R && R.days[day];
-    var h = '<h1>Recovery</h1>' + dayNav('Recuperación');
-    if (!D) return h + emptyState();
-    if (D.rec === null) {
-      h += '<div class="card center" style="padding:24px 14px"><div style="font-size:40px;font-weight:700;color:#8A8F98">—</div>';
-      if (D.recState === 'calibrando') h += '<div style="font-weight:600;margin:6px 0">Calibrando: ' + D.calib + ' de 14 noches</div><div class="small muted">Recovery te compara con vos mismo, así que necesita al menos 14 noches con FC en reposo válida. Para calibrar ya, mirá "Traer historial" en Profile.</div>';
-      else h += '<div style="font-weight:600;margin:6px 0">Datos insuficientes</div><div class="small muted">' + (D.T === null ? 'No hay una noche de sueño registrada para este día.' : 'FC en reposo: ' + esc(D.rhrInfo) + '.') + '</div>';
-      h += '</div>';
-    } else {
-      var col = recColor(D.rec), lbl = D.rec >= 67 ? 'Buena' : D.rec >= 34 ? 'Moderada' : 'Baja';
-      h += '<div style="display:flex;align-items:center;gap:16px;margin-bottom:10px">' + ring(132, D.rec / 100, col, f0(D.rec), '', '', 'recovery') +
-        '<div><div style="font-size:20px;font-weight:700;color:' + col + '">' + lbl + '</div><div class="small" style="color:#C9CCD2">Comparada con tu base de 30 días.</div><div class="small muted" style="margin-top:4px">sin HRV · calculado</div></div></div>';
-      h += '<div class="card"><div class="eyebrow" style="margin-bottom:4px">Qué influyó</div>';
-      D.factors.forEach(function (f) {
-        var p = Math.round(f.pts);
-        h += '<div class="row"><div><div style="font-weight:600">' + f.name + ' ' + f.val + '</div><div class="small muted">tu base ' + f.base + ' · peso ' + Math.round(f.w * 100) + ' %</div></div><div style="font-weight:700;color:' + (p > 0 ? '#2BD67B' : p < 0 ? '#FF6B6D' : '#8A8F98') + '">' + (p > 0 ? '+' : '') + p + '</div></div>';
+  // ---------- encabezado ----------
+  function header(title) {
+    var isToday = day === today();
+    var label = isToday ? 'HOY' : new Date(Engine.dayStart(day)).toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase().replace('.', '');
+    var last = S.imports[0], ago = last ? Math.round((Date.now() - last.at) / 60000) : null;
+    var agoTxt = ago === null ? 'sin sync' : ago < 60 ? 'hace ' + ago + ' min' : ago < 1440 ? 'hace ' + Math.round(ago / 60) + ' h' : 'hace ' + Math.round(ago / 1440) + ' d';
+    var init = (S.cfg.name || 'P').trim().charAt(0).toUpperCase();
+    var h = '<header class="top"><button class="avatar" data-view="more" aria-label="Perfil">' + esc(init) + '</button>' +
+      '<div class="datepill"><button data-nav="-1" aria-label="Día anterior">‹</button><span>' + (title || label) + '</span><button data-nav="1" aria-label="Día siguiente"' + (isToday ? ' disabled' : '') + '>›</button></div>' +
+      '<a class="sync" href="shortcuts://run-shortcut?name=Sincronizar%20Pulso" aria-label="Sincronizar ahora">' + IC.sync + '<span>' + agoTxt + '</span></a></header>';
+    return h;
+  }
+  function tabs() {
+    var t = [['overview', 'RESUMEN'], ['sleep', 'SUEÑO'], ['recovery', 'RECUPERACIÓN'], ['strain', 'ESFUERZO']];
+    return '<div class="tabs">' + t.map(function (x) { return '<button data-tab="' + x[0] + '" class="' + (tab === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  }
+
+  // ---------- RESUMEN ----------
+  function overview() {
+    var Dd = D();
+    if (!Dd) return emptyState();
+    var h = '';
+    if (S.running) {
+      var el = Math.floor((Date.now() - S.running.start) / 60000);
+      h += '<div class="card live"><div><div class="cap" style="color:#2F8CF6">ACTIVIDAD EN CURSO</div><div style="font-size:17px;font-weight:700">' + esc(S.running.type) + ' · ' + minToHm(el) + '</div></div><button class="btnsm" data-act="stop">Terminar</button></div>';
+    }
+    h += '<div class="dials">' +
+      '<button class="dialb" data-tab="sleep">' + dial(98, 7, (Dd.sleepScore || 0) / 100, SLEEP, pct(Dd.sleepScore)) + '<span class="dl">SUEÑO ' + IC.chev + '</span></button>' +
+      '<button class="dialb" data-tab="recovery">' + dial(98, 7, (Dd.rec || 0) / 100, recColor(Dd.rec), Dd.rec !== null ? pct(Dd.rec) : '<span class="dv" style="font-size:15px;color:#8E979F">' + (Dd.recState === 'calibrando' ? Dd.calib + '/14' : '—') + '</span>') + '<span class="dl">RECUPERACIÓN ' + IC.chev + '</span></button>' +
+      '<button class="dialb" data-tab="strain">' + dial(98, 7, (Dd.strain || 0) / 21, STRAIN, '<span class="dv">' + (Dd.strain ? f1(Dd.strain) : '—') + '</span>') + '<span class="dl">ESFUERZO ' + IC.chev + '</span></button></div>';
+    var ins = Engine.insights(R, day), dis = S.dismissed[day] || 0, left = ins.slice(dis);
+    if (left.length) {
+      var it = left[0];
+      h += '<div class="card insight"><div><div class="ititle">' + it.type + '</div><div class="itext">' + esc(it.text) + '</div></div><button class="chk" data-act="dismiss" aria-label="Marcar como leído">✓<small>' + left.length + '</small></button></div>';
+    }
+    h += '<h2 class="sec">Mi día</h2>';
+    h += '<div class="card"><div class="cap row2"><span>ACTIVIDADES DEL DÍA</span></div>' + activities(Dd) +
+      '<div class="two"><button class="ghost" data-act="add">＋ AGREGAR ACTIVIDAD</button><button class="ghost" data-act="start">⏱ INICIAR ACTIVIDAD</button></div></div>';
+    if (day === today()) {
+      var wake = (S.cfg.wake || '07:00').split(':'), wakeMin = (+wake[0]) * 60 + (+wake[1]);
+      var need = (+S.cfg.sleepBase || 9) + Math.min(0.45, 0.04 * Math.max(0, (Dd.strain || 0) - 10)) + Math.min(1, 0.2 * (Dd.debt7 || 0));
+      var bed = (wakeMin - Math.round(need * 60) + 2880) % 1440;
+      h += '<div class="card" data-view="more" style="cursor:pointer"><div class="cap row2"><span>SUEÑO DE ESTA NOCHE</span>' + IC.chev + '</div><div class="tonight"><div><b>' + String(Math.floor(bed / 60)).padStart(2, '0') + ':' + String(bed % 60).padStart(2, '0') + '</b><small>ACOSTARSE (RECOMENDADO)</small></div><span class="dash"></span><div><b>' + S.cfg.wake + '</b><small>DESPERTAR</small></div></div><div class="small muted center" style="margin-top:6px">Para dormir ' + hm(need) + ' h: tu necesidad estimada para esta noche.</div></div>';
+    }
+    h += '<div class="card" data-view="journal" style="cursor:pointer"><div class="cap row2"><span>MI DIARIO</span>' + IC.chev + '</div><div class="jstrip">' +
+      daysBack(7, today()).map(function (x) { var done = S.journal[x.key] && Object.keys(S.journal[x.key]).length; return '<span><small>' + 'DLMMJVS'[new Date(Engine.dayStart(x.key)).getDay()] + '</small><i class="' + (done ? 'done' : '') + '">' + (done ? '✓' : '') + '</i></span>'; }).join('') + '</div></div>';
+    // Tablero
+    var wk7 = daysBack(7), wkPrev = daysBack(7, Engine.addDays(day, -7)), z = zoneSplit(wk7), zp = zoneSplit(wkPrev);
+    var rhrB = med(prev30(function (x) { return x.rhr; })), tB = med(prev30(function (x) { return x.T; })), spB = med(prev30(function (x) { return x.sp; }));
+    h += '<div class="sechead"><h2 class="sec">Mi tablero</h2></div>';
+    h += '<div class="stats">' +
+      statRow(IC.heart, 'FC EN REPOSO', Dd.rhr ? f0(Dd.rhr) : '—', rhrB ? f0(rhrB) : '', true, Dd.rhr, rhrB) +
+      statRow(IC.moon, 'HORAS DE SUEÑO', hm(Dd.T), tB ? hm(tB) : '', false, Dd.T, tB) +
+      statRow(IC.moon, 'RENDIMIENTO DEL SUEÑO', Dd.sp !== null ? f0(Dd.sp) + '%' : '—', spB ? f0(spB) + '%' : '', false, Dd.sp, spB) +
+      statRow(IC.pulse, 'ZONAS FC 1-3 (SEMANAL)', minToHm(z[0]), minToHm(zp[0]), false, z[0], zp[0]) +
+      statRow(IC.pulse, 'ZONAS FC 4-5 (SEMANAL)', minToHm(z[1]), minToHm(zp[1]), false, z[1], zp[1]) + '</div>';
+    h += '<div class="small muted" style="margin:-4px 2px 12px">Valor grande: hoy (o esta semana). Valor chico: tu promedio de 30 días (o la semana anterior).</div>';
+    h += '<div class="card"><div class="cap row2"><span>ESFUERZO Y RECUPERACIÓN</span><span class="muted">7 DÍAS</span></div>' + srChart() + '</div>';
+    return h;
+  }
+  function srChart() {
+    var ds = daysBack(7), W = 320, H = 150, step = W / 7;
+    var sP = '', rP = '', lab = '', dots = '';
+    ds.forEach(function (x, i) {
+      var cx = step * i + step / 2;
+      if (x.strain) { var y = H - 18 - x.strain / 21 * (H - 36); sP += cx + ',' + y + ' '; dots += '<circle cx="' + cx + '" cy="' + y + '" r="4" fill="#1C2227" stroke="' + STRAIN + '" stroke-width="2"/><text x="' + cx + '" y="' + (y - 8) + '" fill="' + STRAIN + '" font-size="10" text-anchor="middle">' + f1(x.strain) + '</text>'; }
+      if (x.rec !== null && x.rec !== undefined) { var y2 = H - 18 - x.rec / 100 * (H - 36); rP += cx + ',' + y2 + ' '; dots += '<circle cx="' + cx + '" cy="' + y2 + '" r="4" fill="#1C2227" stroke="' + recColor(x.rec) + '" stroke-width="2"/><text x="' + cx + '" y="' + (y2 + 16) + '" fill="#fff" font-size="10" text-anchor="middle">' + f0(x.rec) + '%</text>'; }
+      lab += '<text x="' + cx + '" y="' + (H - 2) + '" fill="#8E979F" font-size="10" text-anchor="middle">' + 'DLMMJVS'[new Date(Engine.dayStart(x.key)).getDay()] + '</text>';
+    });
+    return '<svg width="100%" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Esfuerzo y recuperación de 7 días"><rect x="' + (W - step) + '" y="0" width="' + step + '" height="' + (H - 14) + '" fill="#2A3137"/>' +
+      '<polyline fill="none" stroke="#8E979F" stroke-width="1.5" points="' + rP + '"/><polyline fill="none" stroke="' + STRAIN + '" stroke-width="1.5" points="' + sP + '"/>' + dots + lab + '</svg>' +
+      '<div class="small" style="display:flex;gap:14px;justify-content:center;margin-top:4px"><span style="color:' + STRAIN + '">● Esfuerzo</span><span style="color:#C9CED3">● Recuperación</span></div>';
+  }
+
+  // ---------- SUEÑO ----------
+  function sleepTab() {
+    var Dd = D(); if (!Dd) return emptyState();
+    if (!Dd.night) return '<div class="card muted">No hay una noche de sueño registrada que termine este día. Si dormiste con la pulsera, abrí QWatch Pro y sincronizá.</div>';
+    var n = Dd.night, sp = Dd.sp;
+    var sc = Dd.sleepScore, lvl = sc >= 85 ? ['Sueño óptimo', 'Dormiste lo que tu cuerpo necesitaba. Mantené estos horarios para seguir recuperándote bien.'] :
+      sc >= 70 ? ['Suficiente para arrancar', 'Dormiste lo justo para el día. Intentá acostarte más temprano esta noche para recuperarte del todo.'] :
+        ['Sueño insuficiente', 'Dormiste bastante menos de lo que necesitabas. Hoy conviene bajar la exigencia y priorizar el descanso esta noche.'];
+    var h = '<div class="hero"><div class="cap center">PUNTAJE DEL SUEÑO</div><div class="big">' + f0(Dd.sleepScore) + '<small>%</small></div><div class="small muted">' + (Dd.reg === null ? 'rendimiento (falta regularidad)' : '75 % rendimiento + 25 % regularidad') + '</div>' +
+      '<div class="pair"><div><b style="color:' + SLEEP + '">' + hm(Dd.T) + '</b><span class="tagp" style="border-color:' + SLEEP + ';color:' + SLEEP + '">HORAS DE SUEÑO</span></div>' +
+      '<div><b style="color:#16D66B">' + hm(Dd.need) + '</b><span class="tagp" style="border-color:#16D66B;color:#16D66B">SUEÑO NECESARIO</span></div></div></div>';
+    h += '<div class="lead"><b>' + lvl[0] + '</b><p>' + lvl[1] + '</p></div>';
+    h += '<div class="cap">ACTIVIDADES DE SUEÑO</div>' + activities({ night: n, naps: Dd.naps, wk: [], T: Dd.T });
+    var effV = eff(Dd), effB = med(prev30(eff));
+    var spB = med(prev30(function (x) { return x.sp; })), tB = med(prev30(function (x) { return x.T; })), regB = med(prev30(function (x) { return x.reg; }));
+    h += '<div class="cap row2" style="margin-top:16px"><span>ESTADÍSTICAS DEL SUEÑO</span><span>VS. 30 DÍAS PREVIOS</span></div><div class="stats">' +
+      statRow(IC.clock, 'HORAS VS. NECESARIAS', f0(sp) + '%', spB ? f0(spB) + '%' : '', false, sp, spB) +
+      statRow(IC.moon, 'HORAS DE SUEÑO', hm(Dd.T), tB ? hm(tB) : '', false, Dd.T, tB) +
+      statRow(IC.bars, 'CONSISTENCIA', Dd.reg !== null ? f0(Dd.reg) + '%' : '—', regB ? f0(regB) + '%' : '', false, Dd.reg, regB) +
+      statRow(IC.bars, 'EFICIENCIA', effV !== null ? f0(effV) + '%' : '—', effB ? f0(effB) + '%' : '', false, effV, effB) +
+      statRow(IC.clock, 'DEUDA (7 DÍAS)', hm(Dd.debt7), '', true, null, null) + '</div>';
+    if (n.hasStages) {
+      var st = n.stages, tot = n.asleepMs + n.awakeMs;
+      function typ(get) { return med(prev30(function (x) { var nn = x.night; if (!nn || !nn.hasStages) return null; return 100 * get(nn) / (nn.asleepMs + nn.awakeMs); })); }
+      var rows = [['DESPIERTO', n.awakeMs, '#C9CED3', function (x) { return x.awakeMs; }], ['LIGERO', st.core + st.asleep, '#9A8CF2', function (x) { return x.stages.core + x.stages.asleep; }],
+        ['PROFUNDO', st.deep, '#E26FD0', function (x) { return x.stages.deep; }], ['REM', st.rem, '#8B5CF6', function (x) { return x.stages.rem; }]];
+      h += '<div class="card" style="margin-top:12px"><div class="cap row2"><span>FASES DEL SUEÑO</span><span>DURACIÓN ' + hm(tot / 3600000) + '</span></div>';
+      rows.forEach(function (r) {
+        var p = 100 * r[1] / tot, t = typ(r[3]);
+        h += '<div class="stage"><div class="row2"><span><b>' + r[0] + '</b> <span style="color:' + r[2] + '">' + f0(p) + '%</span></span><b>' + hm(r[1] / 3600000) + '</b></div>' +
+          '<div class="sbar"><i style="width:' + Math.min(100, p * 1.5) + '%;background:' + r[2] + '"></i>' + (t !== null ? '<em style="left:' + Math.min(100, t * 1.5) + '%" title="tu promedio"></em>' : '') + '</div></div>';
       });
-      if (D.recNote) h += '<div class="small muted" style="padding-top:6px">' + D.recNote + '</div>';
-      h += '</div>';
-      var sug = D.rec >= 67 ? 'Strain 14–18: día apto para entrenar fuerte.' : D.rec >= 34 ? 'Strain 10–14: entrenamiento normal, sin sumar una segunda sesión intensa.' : 'Strain menor a 10: algo activo y liviano.';
-      h += '<div class="card"><span class="tag" style="color:#3D8BFF">Recomendación orientativa</span><div style="font-weight:600">' + sug + '</div></div>';
+      h += '<div class="small muted">La marca blanca es tu promedio de los 30 días previos.</div></div>';
     }
-    h += '<div class="card"><div class="small muted">Recovery · 7 días</div>' + bars7(function (x) { return x.rec; }, recColor) + '</div>';
-    h += '<div class="card"><div class="small muted">FC en reposo · 7 días (lpm)</div>' + bars7(function (x) { return x.rhr; }, '#C9CCD2', true) + '</div>';
+    var nh = Dd.hr.concat(R.days[Engine.addDays(day, -1)] ? R.days[Engine.addDays(day, -1)].hr : []).filter(function (x) { return x[0] >= n.sleepStart && x[0] <= n.sleepEnd; }).sort(function (a, b) { return a[0] - b[0]; });
+    h += '<div class="card"><div class="cap row2"><span>FC DURANTE EL SUEÑO</span><span>' + (Dd.minNightHr ? 'MÍN ' + Dd.minNightHr + ' LPM' : '') + '</span></div>' +
+      hrLine(nh, n.sleepStart, n.sleepEnd, 110, SLEEP, 35, 110, [clock(n.sleepStart), '', clock(n.sleepEnd)]) + '</div>';
     return h;
-  };
+  }
 
-  V.sleep = function () {
-    var D = R && R.days[day];
-    var h = '<h1>Sleep</h1>' + dayNav('Sueño');
-    if (!D) return h + emptyState();
-    var N = D.night;
-    if (!N) h += '<div class="card muted">No hay una noche de sueño registrada que termine este día.</div>';
-    else {
-      h += '<div style="display:flex;align-items:center;gap:16px;margin-bottom:10px">' + ring(112, (D.sleepScore || 0) / 100, '#8C7CFF', f0(D.sleepScore), '', '', 'sleep') +
-        '<div><div style="font-size:26px;font-weight:700">' + hm(D.T) + '</div><div class="small" style="color:#C9CCD2">' + clock(N.sleepStart) + ' → ' + clock(N.sleepEnd) + '</div>' +
-        '<div class="small muted">' + (D.minNightHr ? 'FC mínima ' + D.minNightHr + ' lpm · ' : '') + N.awakenings + ' despertares</div></div></div>';
-      h += '<div class="grid2">' + tile('Necesidad', hm(D.need), 'estimado', 'need') + tile('Rendimiento', f0(D.sp) + ' %', 'dormido / necesidad', 'sp') +
-        tile('Regularidad', D.reg !== null ? f0(D.reg) : '—', D.reg !== null ? 'horarios ±' + Math.round(D.regSd) + ' min' : 'faltan noches (' + D.regNights + '/4)', 'reg') +
-        tile('Deuda de sueño', hm(D.debt7), '7 días · estimado', 'debt', D.debt7 > 5 ? 'warn' : '') + '</div>';
-      if (N.hasStages) {
-        var st = N.stages, tot = st.deep + st.core + st.rem + st.asleep + N.awakeMs;
-        var seg = function (ms, col) { return ms > 0 ? '<div style="flex:' + ms + ';background:' + col + '"></div>' : ''; };
-        h += '<div class="card"><div class="small muted" style="margin-bottom:6px">Fases (según la pulsera)</div><div style="display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px">' +
-          seg(st.deep, '#4B3FB8') + seg(st.core, '#8C7CFF') + seg(st.rem, '#5AC8FA') + seg(st.asleep, '#6E6A99') + seg(N.awakeMs, '#F5B940') + '</div>' +
-          '<div class="small" style="display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;color:#C9CCD2"><span>Profundo ' + hm(st.deep / 3600000) + '</span><span>Ligero ' + hm(st.core / 3600000) + '</span>' + (st.rem ? '<span>REM ' + hm(st.rem / 3600000) + '</span>' : '') + '<span>Despierto ' + Math.round(N.awakeMs / 60000) + ' min</span></div></div>';
-      } else h += '<div class="card small muted">La pulsera no informó fases esta noche.</div>';
-      if (D.naps.length) h += '<div class="card small"><span class="muted">Siestas:</span> ' + D.naps.map(function (n) { return clock(n.sleepStart) + '–' + clock(n.sleepEnd); }).join(', ') + '</div>';
+  // ---------- RECUPERACIÓN ----------
+  function recoveryTab() {
+    var Dd = D(); if (!Dd) return emptyState();
+    var h = '';
+    if (Dd.rec === null) {
+      var calib = Dd.recState === 'calibrando';
+      h += '<div class="hero">' + dial(230, 14, calib ? Dd.calib / 14 : 0, '#4B555E', '<div class="cap">RECUPERACIÓN</div><div class="big" style="font-size:44px;color:#8E979F">' + (calib ? Dd.calib + '/14' : '—') + '</div>') + '</div>';
+      h += '<div class="lead"><b>' + (calib ? 'Calibrando tu línea de base' : 'Datos insuficientes') + '</b><p>' + (calib ? 'Recuperación te compara con vos mismo, así que necesita 14 noches con FC en reposo válida. Faltan ' + (14 - Dd.calib) + '. Para calibrar ya, traé el historial (Más → Traer historial).' : (Dd.T === null ? 'No hay una noche de sueño registrada para este día.' : 'FC en reposo: ' + esc(Dd.rhrInfo) + '.')) + '</p></div>';
+    } else {
+      var top = Dd.factors.slice().sort(function (a, b) { return Math.abs(b.pts) - Math.abs(a.pts); })[0];
+      var msg = top.name === 'FC en reposo' ? (top.pts >= 0 ? ['FC en reposo más baja de lo habitual', 'Tu FC en reposo (' + top.val + ') está por debajo de tu promedio (' + top.base + '): tu cuerpo descansó bien y está listo para exigirse.'] : ['FC en reposo elevada', 'Tu FC en reposo (' + top.val + ') está por encima de tu promedio (' + top.base + '). Suele indicar cansancio acumulado, poco descanso o el inicio de una enfermedad.'])
+        : top.name.indexOf('Sueño') === 0 ? (top.pts >= 0 ? ['Buen descanso', 'Dormiste mejor que tu promedio y eso empuja tu recuperación hacia arriba.'] : ['El sueño te jugó en contra', 'Dormiste menos de lo que necesitabas y eso bajó tu recuperación.'])
+          : (top.pts >= 0 ? ['Día anterior liviano', 'Ayer te exigiste menos que de costumbre y tu cuerpo lo aprovechó para recuperarse.'] : ['Esfuerzo alto ayer', 'El esfuerzo de ayer (' + top.val + ') estuvo por encima de tu promedio y todavía se nota.']);
+      h += '<div class="hero">' + dial(230, 14, Dd.rec / 100, recColor(Dd.rec), '<div class="cap">RECUPERACIÓN</div><div class="big">' + f0(Dd.rec) + '<small>%</small></div><div class="small muted">sin HRV</div>') + '</div>';
+      h += '<div class="lead"><b>' + msg[0] + '</b><p>' + msg[1] + '</p></div>';
+      h += '<div class="cap">QUÉ INFLUYÓ HOY</div><div class="stats">' + Dd.factors.map(function (f) {
+        var p = Math.round(f.pts);
+        return '<div class="srow"><span class="slbl" style="margin-left:0">' + f.name.toUpperCase() + '<br><span class="muted" style="font-size:11px;font-weight:500;letter-spacing:0">' + f.val + ' · tu promedio ' + f.base + '</span></span><span class="sval"><b style="color:' + (p > 0 ? '#16D66B' : p < 0 ? '#FF6B6D' : '#8E979F') + '">' + (p > 0 ? '+' : '') + p + '</b><small>pts</small></span></div>';
+      }).join('') + '</div>';
+      if (Dd.recNote) h += '<div class="small muted" style="margin:-4px 2px 10px">' + Dd.recNote + '</div>';
     }
-    h += '<div class="card"><div class="small muted">Horas dormidas · 7 días</div>' + bars7(function (x) { return x.T; }, '#8C7CFF') + '</div>';
+    var rB = med(prev30(function (x) { return x.rec; })), rhB = med(prev30(function (x) { return x.rhr; })), spB = med(prev30(function (x) { return x.sp; })), y = R.days[Engine.addDays(day, -1)];
+    h += '<div class="cap row2" style="margin-top:6px"><span>ESTADÍSTICAS</span><span>VS. 30 DÍAS PREVIOS</span></div><div class="stats">' +
+      statRow(IC.heart, 'RECUPERACIÓN', Dd.rec !== null ? f0(Dd.rec) + '%' : '—', rB ? f0(rB) + '%' : '', false, Dd.rec, rB) +
+      statRow(IC.heart, 'FC EN REPOSO', Dd.rhr ? f0(Dd.rhr) : '—', rhB ? f0(rhB) : '', true, Dd.rhr, rhB) +
+      statRow(IC.moon, 'RENDIMIENTO DEL SUEÑO', Dd.sp !== null ? f0(Dd.sp) + '%' : '—', spB ? f0(spB) + '%' : '', false, Dd.sp, spB) +
+      statRow(IC.load, 'ESFUERZO DE AYER', y && y.strain ? f1(y.strain) : '—', Dd.baseStrain ? f1(Dd.baseStrain) : '', true, y && y.strain, Dd.baseStrain) + '</div>';
+    h += '<div class="small muted" style="margin:-4px 2px 12px">Tu pulsera no mide HRV ni frecuencia respiratoria, así que no aparecen: Pulso solo muestra lo que se puede calcular de verdad.</div>';
     return h;
-  };
+  }
 
-  V.profile = function () {
+  // ---------- ESFUERZO ----------
+  function strainTab() {
+    var Dd = D(); if (!Dd) return emptyState();
+    var s = Dd.strain || 0;
+    var cat = s >= 18 ? ['Esfuerzo máximo', 'Un esfuerzo de 18 o más es máximo: tu sistema cardiovascular trabajó al límite. Necesitás buen descanso para recuperarte.']
+      : s >= 14 ? ['Esfuerzo exigente', 'Un esfuerzo entre 14 y 17,9 es exigente: tu sistema cardiovascular trabajó duro.']
+        : s >= 10 ? ['Esfuerzo moderado', 'Un esfuerzo entre 10 y 13,9 es moderado: mantiene y mejora tu estado físico.']
+          : ['Esfuerzo ligero', 'Un esfuerzo menor a 10 es ligero: favorece la recuperación activa.'];
+    var tgt = Dd.rec === null ? null : Dd.rec >= 67 ? [14, 18] : Dd.rec >= 34 ? [10, 14] : [0, 10];
+    var h = '<div class="hero">' + dial(230, 14, s / 21, STRAIN, '<div class="cap">ESFUERZO</div><div class="big">' + (Dd.strain ? f1(s) : '—') + '</div><div class="small muted">de 21 · estimado</div>') + '</div>';
+    h += '<div class="lead"><b>' + cat[0] + '</b><p>' + cat[1] + (tgt ? ' Según tu recuperación de hoy, el rango óptimo es <b>' + tgt[0] + '–' + tgt[1] + '</b>' + (s >= tgt[0] && s <= tgt[1] ? ': ya estás adentro.' : s < tgt[0] ? ': te faltan ' + f1(tgt[0] - s) + ' para llegar.' : ': ya lo superaste.') : '') + '</p></div>';
+    h += '<div class="cap">ACTIVIDADES DE ESFUERZO</div>' + (Dd.wk.length ? activities({ wk: Dd.wk, naps: [] }) : '<div class="muted small" style="padding:6px 2px">Sin entrenamientos registrados. Tocá ＋ para cargar uno.</div>');
+    var aw = awakeHr(Dd), avgHr = avg(aw.map(function (x) { return x[1]; })), maxHr = aw.length ? Math.max.apply(null, aw.map(function (x) { return x[1]; })) : null;
+    var avgB = med(prev30(function (x) { return avg(awakeHr(x).map(function (y) { return y[1]; })); })), maxB = med(prev30(function (x) { var a = awakeHr(x); return a.length ? Math.max.apply(null, a.map(function (y) { return y[1]; })) : null; }));
+    var sB = Dd.baseStrain, z = Dd.zonesMin;
+    h += '<div class="cap row2" style="margin-top:16px"><span>ESTADÍSTICAS</span><span>VS. 30 DÍAS PREVIOS</span></div><div class="stats">' +
+      statRow(IC.load, 'ESFUERZO DEL DÍA', Dd.strain ? f1(s) : '—', sB ? f1(sB) : '', false, Dd.strain, sB) +
+      statRow(IC.heart, 'FC PROMEDIO', avgHr ? f0(avgHr) : '—', avgB ? f0(avgB) : '', false, avgHr, avgB) +
+      statRow(IC.heart, 'FC MÁXIMA', maxHr ? f0(maxHr) : '—', maxB ? f0(maxB) : '', false, maxHr, maxB) +
+      statRow(IC.pulse, 'ZONAS FC 1-3', minToHm(z[0] + z[1] + z[2]), '', false, null, null) +
+      statRow(IC.pulse, 'ZONAS FC 4-5', minToHm(z[3] + z[4]), '', false, null, null) +
+      statRow(IC.bars, 'CARGA AGUDA / CRÓNICA', Dd.acwr ? f1(Dd.acwr) : '—', Dd.acwr ? '' : 'faltan 28 días', false, null, null) + '</div>';
+    var d0 = Engine.dayStart(day);
+    h += '<div class="card"><div class="cap row2"><span>FC DEL DÍA</span><span>FC MÁX USADA ' + Dd.hrMax + '</span></div>' + hrLine(Dd.hr, d0, d0 + 86400000, 120, STRAIN, 40, Math.max(170, Dd.hrMax), ['00', '06', '12', '18', '24']) + '</div>';
+    return h;
+  }
+
+  // ---------- TENDENCIAS ----------
+  var METRICS = {
+    rec: ['Recuperación', function (x) { return x.rec; }, '%', recColor, 100],
+    strain: ['Esfuerzo', function (x) { return x.strain; }, '', function () { return STRAIN; }, 21],
+    sp: ['Rendimiento del sueño', function (x) { return x.sp; }, '%', function () { return SLEEP; }, 100],
+    T: ['Horas de sueño', function (x) { return x.T; }, 'h', function () { return SLEEP; }, null],
+    rhr: ['FC en reposo', function (x) { return x.rhr; }, 'lpm', function () { return '#C9CED3'; }, null]
+  };
+  function trends() {
+    var m = METRICS[trend.metric], n = trend.range;
+    var ds = daysBack(n, today()), vals = ds.map(function (x) { return x.empty ? null : m[1](x); });
+    var prevDs = daysBack(n, Engine.addDays(today(), -n)), pv = avg(prevDs.map(function (x) { return x.empty ? null : m[1](x); }));
+    var a = avg(vals), fmt = function (v) { return v === null ? '—' : trend.metric === 'T' ? hm(v) : trend.metric === 'strain' ? f1(v) : f0(v); };
+    var h = '<header class="top"><span></span><div class="ttl">TENDENCIAS</div><span></span></header>';
+    h += '<div class="card"><select id="tMetric" aria-label="Métrica">' + Object.keys(METRICS).map(function (k) { return '<option value="' + k + '"' + (k === trend.metric ? ' selected' : '') + '>' + METRICS[k][0] + '</option>'; }).join('') + '</select></div>';
+    h += '<div class="row2" style="align-items:flex-end;margin:6px 2px 12px"><div><div class="cap">PROMEDIO</div><div style="font-size:34px;font-weight:700">' + fmt(a) + '<small style="font-size:16px;color:#8E979F"> ' + m[2] + '</small></div>' +
+      (a !== null && pv !== null && Math.abs(a - pv) < 0.5 ? '<div class="small muted">igual que el período anterior</div>' : a !== null && pv !== null ? '<div class="small" style="color:' + (a >= pv ? '#16D66B' : '#F5A623') + '">' + (a >= pv ? '▲ ' : '▼ ') + fmt(Math.abs(a - pv)) + ' ' + m[2] + ' vs. período anterior</div>' : '<div class="small muted">sin período anterior para comparar</div>') + '</div>' +
+      '<div class="seg">' + [[7, 'S'], [30, 'M'], [180, '6M']].map(function (r) { return '<button data-range="' + r[0] + '" class="' + (trend.range === r[0] ? 'on' : '') + '">' + r[1] + '</button>'; }).join('') + '</div></div>';
+    var real = vals.filter(function (v) { return v !== null; });
+    var max = m[4] || Math.max.apply(null, real.concat([1])), min = m[4] ? 0 : Math.max(0, Math.min.apply(null, real.concat([max])) - (trend.metric === 'rhr' ? 4 : 1));
+    h += '<div class="card"><div class="tbars" style="gap:' + (n > 60 ? 1 : n > 10 ? 2 : 8) + 'px">' + vals.map(function (v) {
+      return '<div class="tb"><span>' + (n <= 7 && v !== null ? fmt(v) + (m[2] === '%' ? '%' : '') : '') + '</span><i style="height:' + (v === null ? 1 : Math.max(3, 100 * (v - min) / Math.max(1e-6, max - min))) + '%;background:' + (v === null ? '#2E353B' : m[3](v)) + '"></i></div>';
+    }).join('') + '</div>';
+    if (n <= 30) h += '<div class="axis">' + ds.filter(function (x, i) { return n <= 7 || i % 5 === 0; }).map(function (x) { var d = new Date(Engine.dayStart(x.key)); return '<span>' + (n <= 7 ? 'DLMMJVS'[d.getDay()] + ' ' : '') + d.getDate() + '</span>'; }).join('') + '</div>';
+    h += '</div>';
+    if (trend.metric === 'rec') {
+      var g = real.filter(function (v) { return v >= 67; }).length, y = real.filter(function (v) { return v >= 34 && v < 67; }).length, r = real.filter(function (v) { return v < 34; }).length, t = g + y + r;
+      h += '<div class="card"><div class="cap">DISTRIBUCIÓN DE LA RECUPERACIÓN (DÍAS)</div>' + (t ? '<div class="dist"><i style="flex:' + g + ';background:#16D66B"></i><i style="flex:' + y + ';background:#F5C518"></i><i style="flex:' + r + ';background:#FF3B30"></i></div>' : '') +
+        '<div class="small" style="line-height:1.9"><span style="color:#16D66B">■</span> ' + g + '× verde (67–100 %)<br><span style="color:#F5C518">■</span> ' + y + '× amarillo (34–66 %)<br><span style="color:#FF3B30">■</span> ' + r + '× rojo (0–33 %)</div>' +
+        (t ? '' : '<div class="small muted">Todavía no hay días con recuperación calculada.</div>') + '</div>';
+    }
+    return h;
+  }
+
+  // ---------- DIARIO ----------
+  var QUESTIONS = [['cafe', '¿Tomaste cafeína (café, mate, energizante) después de las 17?'], ['screen', '¿Usaste el celular en la cama antes de dormir?'], ['latemeal', '¿Cenaste menos de 2 horas antes de acostarte?'],
+    ['stress', '¿Tuviste un día estresante (exámenes, problemas)?'], ['sore', '¿Tenés dolor muscular o alguna molestia?'], ['water', '¿Tomaste suficiente agua?'], ['nap', '¿Dormiste siesta?']];
+  var jday = null;
+  function journal() {
+    jday = jday || today();
+    var j = S.journal[jday] || {};
+    var h = '<header class="top"><span></span><div class="ttl">DIARIO</div><span></span></header>';
+    h += '<div class="jdays">' + daysBack(7, today()).map(function (x) {
+      var done = S.journal[x.key] && Object.keys(S.journal[x.key]).length, d = new Date(Engine.dayStart(x.key));
+      return '<button data-jday="' + x.key + '" class="' + (x.key === jday ? 'on' : '') + '"><small>' + d.toLocaleDateString('es-AR', { weekday: 'short' }).replace('.', '') + '</small><b>' + d.getDate() + '</b><i class="' + (done ? 'done' : '') + '">' + (done ? '✓' : '') + '</i></button>';
+    }).join('') + '</div>';
+    h += '<h2 class="sec" style="margin-top:14px">¿Qué pasó ' + (jday === today() ? 'hoy' : 'ese día') + '?</h2><div class="cap">DURANTE EL DÍA</div>';
+    QUESTIONS.forEach(function (q) {
+      var v = j[q[0]];
+      h += '<div class="jq"><span>' + q[1] + '</span><span class="yn"><button data-ans="' + q[0] + ':0" class="' + (v === 0 ? 'on no' : '') + '" aria-label="No">✕</button><button data-ans="' + q[0] + ':1" class="' + (v === 1 ? 'on yes' : '') + '" aria-label="Sí">✓</button></span></div>';
+    });
+    // Impacto: recuperación del día siguiente con "sí" vs "no"
+    var rows = '';
+    QUESTIONS.forEach(function (q) {
+      var yes = [], no = [];
+      Object.keys(S.journal).forEach(function (k) { var a = S.journal[k][q[0]]; var nx = R && R.days[Engine.addDays(k, 1)]; if (a === undefined || !nx || nx.rec === null) return; (a ? yes : no).push(nx.rec); });
+      if (yes.length >= 4 && no.length >= 4) { var d = avg(yes) - avg(no); rows += '<div class="srow"><span class="slbl" style="margin-left:0">' + q[1].replace('¿', '').replace('?', '') + '</span><span class="sval"><b style="color:' + (d >= 0 ? '#16D66B' : '#FF6B6D') + '">' + (d >= 0 ? '+' : '') + f0(d) + '%</b><small>' + yes.length + ' vs ' + no.length + ' días</small></span></div>'; }
+    });
+    h += '<div class="cap" style="margin-top:16px">IMPACTO EN TU RECUPERACIÓN</div>' + (rows ? '<div class="stats">' + rows + '</div><div class="small muted" style="margin:-4px 2px 12px">Diferencia de tu recuperación del día siguiente cuando respondiste "sí" frente a "no". Es una observación de tus datos, no una causa comprobada.</div>'
+      : '<div class="card small muted">Cuando tengas al menos 4 días con "sí" y 4 con "no" en una pregunta (y recuperación calculada), acá vas a ver cómo se relaciona con tu recuperación del día siguiente.</div>');
+    return h;
+  }
+
+  // ---------- MÁS ----------
+  function more() {
     var c = S.cfg, est = Math.round(208 - 0.7 * (+c.age || 17));
-    var h = '<h1>Profile</h1>';
-    h += '<div class="card"><div class="eyebrow">Tus datos</div>' +
+    var h = '<header class="top"><span></span><div class="ttl">MÁS</div><span></span></header>';
+    h += '<div class="card"><div class="cap">TU PERFIL</div>' +
+      '<label class="f" for="cName">Nombre</label><input id="cName" type="text" value="' + esc(c.name || '') + '" placeholder="Tu nombre">' +
       '<label class="f" for="cAge">Edad</label><input id="cAge" type="number" inputmode="numeric" value="' + esc(c.age || 17) + '">' +
       '<label class="f" for="cSex">Sexo (para la fórmula de esfuerzo)</label><select id="cSex"><option value="m"' + (c.sex !== 'f' ? ' selected' : '') + '>Hombre</option><option value="f"' + (c.sex === 'f' ? ' selected' : '') + '>Mujer</option></select>' +
       '<label class="f" for="cMax">FC máxima (vacío = estimada ' + est + ' lpm)</label><input id="cMax" type="number" inputmode="numeric" placeholder="' + est + '" value="' + esc(c.hrmax || '') + '">' +
       '<label class="f" for="cSleep">Necesidad de sueño base (horas)</label><input id="cSleep" type="number" step="0.25" inputmode="decimal" value="' + esc(c.sleepBase || 9) + '">' +
-      '<div style="margin-top:12px"><button class="btn" data-act="saveCfg">Guardar</button></div>' +
-      (R && R.observedMax ? '<div class="small muted" style="margin-top:8px">FC máxima usada: ' + R.hrMax + ' lpm (máximo visto en 90 días: ' + R.observedMax + ').</div>' : '') + '</div>';
-    var nHr = Object.keys(S.hr).length, nSl = Object.keys(S.sl).length;
-    h += '<div class="card"><div class="eyebrow">Datos guardados en este iPhone</div><div class="row"><span>Mediciones de FC</span><span class="muted">' + nHr + '</span></div><div class="row"><span>Tramos de sueño</span><span class="muted">' + nSl + '</span></div><div class="row"><span>Entrenamientos</span><span class="muted">' + S.wk.length + '</span></div>' +
-      '<div class="row"><span>Última sincronización</span><span class="muted">' + (S.imports[0] ? new Date(S.imports[0].at).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'nunca') + '</span></div></div>';
-    h += '<div class="card"><div class="eyebrow">Cómo sincronizar</div><div class="small" style="color:#C9CCD2;margin-top:4px">1. Abrí QWatch Pro para que la pulsera pase sus datos a Salud.<br>2. Ejecutá el atajo "Sincronizar Pulso". Se abre esta página y guarda lo nuevo.</div>' +
-      '<div class="small" style="color:#C9CCD2;margin-top:8px"><b>Traer historial (una vez):</b> en el atajo cambiá "últimos 1 día" por <b>30</b> en los dos bloques, ejecutalo y después volvé a dejar 1. Así Recovery se calibra enseguida.</div></div>';
-    h += '<div class="card"><div class="eyebrow" style="margin-bottom:8px">Privacidad</div><button class="btn sec" data-act="export">Exportar mis datos (JSON)</button><div style="height:8px"></div><button class="btn danger" data-act="wipe">Borrar todos los datos</button>' +
-      '<div class="small muted" style="margin-top:8px">Tus datos se guardan solo en este Safari de tu iPhone; no se mandan a ningún servidor. Pulso no hace diagnósticos médicos.</div></div>';
+      '<label class="f" for="cWake">Hora de despertar habitual</label><input id="cWake" type="time" value="' + esc(c.wake || '07:00') + '">' +
+      '<button class="btn" data-act="saveCfg" style="margin-top:14px">Guardar</button>' +
+      (R && R.observedMax ? '<div class="small muted" style="margin-top:8px">FC máxima usada: ' + R.hrMax + ' lpm (máxima vista en 90 días: ' + R.observedMax + ').</div>' : '') + '</div>';
+    h += '<div class="card"><div class="cap">SINCRONIZACIÓN</div><a class="btn" style="display:block;text-align:center;text-decoration:none" href="shortcuts://run-shortcut?name=Sincronizar%20Pulso">Sincronizar ahora</a>' +
+      '<div class="small" style="color:#C9CED3;margin-top:10px">1. Abrí QWatch Pro para que la pulsera pase sus datos a Salud.<br>2. Tocá "Sincronizar ahora" (ejecuta el atajo "Sincronizar Pulso").</div>' +
+      '<div class="small" style="color:#C9CED3;margin-top:10px"><b>Traer historial (una vez):</b> en el atajo cambiá "últimos 1 día" por 30 en los dos bloques, ejecutalo y después volvé a dejar 1.</div>' +
+      '<div class="small muted" style="margin-top:10px">Guardado: ' + Object.keys(S.hr).length + ' mediciones de FC · ' + Object.keys(S.sl).length + ' tramos de sueño · ' + S.wk.length + ' entrenamientos.</div></div>';
+    h += '<div class="card"><div class="cap">PRIVACIDAD</div><button class="btn sec" data-act="export">Exportar mis datos (JSON)</button><button class="btn danger" data-act="wipe" style="margin-top:8px">Borrar todos los datos</button>' +
+      '<div class="small muted" style="margin-top:8px">Tus datos se guardan solo en Safari de este iPhone; no se mandan a ningún servidor. Pulso no hace diagnósticos médicos.</div></div>';
     return h;
-  };
-
-  function emptyState() {
-    return '<div class="card"><div style="font-weight:600;margin-bottom:6px">Todavía no hay datos</div><div class="small" style="color:#C9CCD2">Ejecutá el atajo "Sincronizar Pulso" desde la app Atajos. Se abre esta página y tus datos de Salud quedan guardados acá.</div></div>';
   }
+  function emptyState() { return '<div class="card"><b>Todavía no hay datos</b><div class="small" style="color:#C9CED3;margin-top:6px">Tocá el ícono de sincronizar (arriba a la derecha) o ejecutá el atajo "Sincronizar Pulso" desde Atajos.</div></div>'; }
 
-  // ---------- explicaciones ----------
-  var INFO = {
-    recovery: ['Recovery (sin HRV)', 'Qué tan recuperado está tu cuerpo hoy, de 0 a 100, comparado con tu propio promedio de 30 días. Usa tu FC en reposo nocturna (50 %), cómo dormiste (30 %) y el esfuerzo de ayer (20 %). Sin HRV es menos preciso que el de un WHOOP: tomalo como orientación. Verde 67–100, ámbar 34–66, rojo 0–33.'],
-    strain: ['Strain', 'Carga cardiovascular del día de 1 a 21. Crece rápido al principio y cuesta subir arriba: pasar de 18 a 19 exige mucho más que de 8 a 9. Se calcula con tu FC (cada ~5 min) y, en los entrenamientos que cargás, con duración × RPE. Es una estimación.'],
-    sleep: ['Sleep Score', '75 % rendimiento (cuánto dormiste frente a lo que necesitabas) + 25 % regularidad (si te acostás y levantás a horarios parecidos). Dormir bien es lo que más sube tu Recovery.'],
-    fcnow: ['FC actual', 'La última medición de tu pulsera que llegó a Pulso. Puede tener hasta 1 h de demora, porque QWatch Pro sube los datos a Salud cada hora.'],
-    rhr: ['FC en reposo', 'Tu pulso más bajo y estable de la noche (promedio de 30 minutos seguidos). Si sube varios días respecto de tu base suele indicar cansancio, poco descanso o que estás por enfermarte.'],
-    hrv: ['HRV', 'La variabilidad de la frecuencia cardíaca es el mejor indicador de recuperación, pero tu pulsera no la manda a Apple Health. Por eso Recovery se calcula sin ella.'],
-    cal: ['Calorías activas', 'Todavía no las trae el atajo. Se suman agregando un bloque de "Energía de actividad" al atajo, igual al de FC.'],
-    steps: ['Pasos', 'Todavía no los trae el atajo. Se suman agregando un bloque de "Pasos" al atajo, igual al de FC.'],
-    need: ['Necesidad de sueño', 'Tu base (9 h por defecto a tu edad) más un extra si ayer tuviste mucho esfuerzo y otro para ir pagando la deuda de sueño. Es una estimación.'],
-    sp: ['Rendimiento del sueño', 'Horas dormidas divididas por tu necesidad. 100 % = dormiste todo lo que necesitabas.'],
-    reg: ['Regularidad', 'Compara tus horarios de dormir y despertar de los últimos 7 días. Con diferencias de 15 min o menos vale 100; de 90 min o más, 0. Necesita al menos 4 noches.'],
-    debt: ['Deuda de sueño', 'Suma de lo que te faltó dormir frente a tu necesidad en los últimos 7 días.']
-  };
+  // ---------- hojas ----------
   function openSheet(html) { document.getElementById('sheet').innerHTML = html; document.getElementById('sheetBg').classList.add('on'); }
   function closeSheet() { document.getElementById('sheetBg').classList.remove('on'); }
   document.getElementById('sheetBg').addEventListener('click', function (e) { if (e.target.id === 'sheetBg') closeSheet(); });
-  function toast(t) { flash = { cls: 'warn', text: t }; render(); }
-
-  function addWorkoutSheet() {
+  var TYPES = ['Rugby · entrenamiento', 'Rugby · partido', 'Gimnasio · fuerza', 'Caminata', 'Carrera', 'Ciclismo', 'Otro'];
+  function typeSelect(sel) { return '<select id="wType">' + TYPES.map(function (t) { return '<option' + (t === sel ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>'; }
+  function rpeField(v) { return '<label class="f" for="wRpe">Qué tan duro fue (RPE 1–10): <b id="wRpeV">' + v + '</b></label><input id="wRpe" type="range" min="1" max="10" value="' + v + '"><div class="small muted">1 muy suave · 5 exigente · 7 muy duro · 10 máximo</div>'; }
+  function bindRpe() { var r = document.getElementById('wRpe'); if (r) r.addEventListener('input', function (e) { document.getElementById('wRpeV').textContent = e.target.value; }); }
+  function addSheet() {
     var now = new Date(); now.setMinutes(now.getMinutes() - 60 - now.getTimezoneOffset());
-    var def = day === Engine.dayKey(Date.now()) ? now.toISOString().slice(0, 16) : day + 'T18:00';
-    openSheet('<h2>Registrar entrenamiento</h2>' +
-      '<label class="f" for="wType">Tipo</label><select id="wType"><option>Rugby · entrenamiento</option><option>Rugby · partido</option><option>Gimnasio · fuerza</option><option>Caminata</option><option>Carrera</option><option>Ciclismo</option><option>Otro</option></select>' +
-      '<label class="f" for="wStart">Inicio</label><input id="wStart" type="datetime-local" value="' + def + '">' +
-      '<label class="f" for="wDur">Duración (minutos)</label><input id="wDur" type="number" inputmode="numeric" value="60">' +
-      '<label class="f" for="wRpe">Qué tan duro fue (RPE 1–10): <b id="wRpeV">7</b></label><input id="wRpe" type="range" min="1" max="10" value="7">' +
-      '<div class="small muted">1 = muy suave · 5 = exigente · 7 = muy duro · 10 = máximo</div>' +
-      '<label class="f" for="wNotes">Notas (opcional)</label><input id="wNotes" type="text" placeholder="Ej.: tackle, scrum, piernas">' +
-      '<div style="margin-top:14px"><button class="btn" data-act="saveWk">Guardar</button></div><div style="height:8px"></div><button class="btn sec" data-act="close">Cancelar</button>');
-    document.getElementById('wRpe').addEventListener('input', function (e) { document.getElementById('wRpeV').textContent = e.target.value; });
+    var def = day === today() ? now.toISOString().slice(0, 16) : day + 'T18:00';
+    openSheet('<h2>Agregar actividad</h2><label class="f" for="wType">Tipo</label>' + typeSelect() +
+      '<label class="f" for="wStart">Inicio</label><input id="wStart" type="datetime-local" value="' + def + '"><label class="f" for="wDur">Duración (minutos)</label><input id="wDur" type="number" inputmode="numeric" value="60">' +
+      rpeField(7) + '<label class="f" for="wNotes">Notas (opcional)</label><input id="wNotes" type="text" placeholder="Ej.: scrum, piernas">' +
+      '<button class="btn" data-act="saveWk" style="margin-top:14px">Guardar</button><button class="btn sec" data-act="close" style="margin-top:8px">Cancelar</button>');
+    bindRpe();
+  }
+  function startSheet() {
+    openSheet('<h2>Iniciar actividad</h2><div class="small muted">Pulso toma la hora de inicio ahora. Al terminar, tocá "Terminar" en el resumen y cargás qué tan duro fue.</div><label class="f" for="wType">Tipo</label>' + typeSelect() +
+      '<button class="btn" data-act="go" style="margin-top:14px">Iniciar</button><button class="btn sec" data-act="close" style="margin-top:8px">Cancelar</button>');
+  }
+  function stopSheet() {
+    var dur = Math.max(1, Math.round((Date.now() - S.running.start) / 60000));
+    openSheet('<h2>Terminar ' + esc(S.running.type) + '</h2><div class="small muted">Duración: ' + minToHm(dur) + ' (h:min)</div>' + rpeField(7) +
+      '<label class="f" for="wNotes">Notas (opcional)</label><input id="wNotes" type="text"><button class="btn" data-act="finish" style="margin-top:14px">Guardar</button><button class="btn danger" data-act="discard" style="margin-top:8px">Descartar</button>');
+    bindRpe();
+  }
+  function wkSheet(id) {
+    var w = S.wk.filter(function (x) { return String(x.id) === String(id); })[0]; if (!w) return;
+    var Dd = R.days[Engine.dayKey(w.start)], ww = Dd ? Dd.wk.filter(function (x) { return x.id === w.id; })[0] : null;
+    openSheet('<h2>' + esc(w.type) + '</h2><div class="stats">' +
+      '<div class="srow"><span class="slbl" style="margin-left:0">ESFUERZO</span><span class="sval"><b style="color:' + STRAIN + '">' + (ww ? f1(ww.strain) : '—') + '</b><small>' + (ww && ww.fromHr ? 'por FC' : 'por RPE') + '</small></span></div>' +
+      '<div class="srow"><span class="slbl" style="margin-left:0">HORARIO</span><span class="sval"><b>' + clock(w.start) + '–' + clock(w.start + w.dur * 60000) + '</b><small>' + w.dur + ' min</small></span></div>' +
+      '<div class="srow"><span class="slbl" style="margin-left:0">RPE</span><span class="sval"><b>' + w.rpe + '</b><small>de 10</small></span></div></div>' + (w.notes ? '<p class="small" style="color:#C9CED3">' + esc(w.notes) + '</p>' : '') +
+      '<button class="btn danger" data-del="' + w.id + '">Borrar actividad</button><button class="btn sec" data-act="close" style="margin-top:8px">Cerrar</button>');
+  }
+  function fabSheet() {
+    openSheet('<h2>¿Qué querés hacer?</h2><button class="btn" data-act="add">＋ Agregar actividad</button><button class="btn sec" data-act="start" style="margin-top:8px">⏱ Iniciar actividad</button><button class="btn sec" data-view="journal" style="margin-top:8px">Completar diario</button><button class="btn sec" data-act="close" style="margin-top:8px">Cancelar</button>');
   }
 
-  // ---------- render y eventos ----------
+  // ---------- render ----------
   function render() {
     var h = '';
-    if (flash) { h += '<div class="card ' + flash.cls + '" style="font-weight:600">' + flash.text + '</div>'; }
-    h += V[tab]();
-    document.getElementById('app').innerHTML = h;
-    Array.prototype.forEach.call(document.querySelectorAll('nav button'), function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
-  }
-  document.getElementById('nav').addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-tab]'); if (!b) return; tab = b.getAttribute('data-tab'); flash = null; render(); window.scrollTo(0, 0);
-  });
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-nav],[data-info],[data-act],[data-del]'); if (!t) return;
-    if (t.hasAttribute('data-nav')) { var nd = Engine.addDays(day, +t.getAttribute('data-nav')); if (nd <= Engine.dayKey(Date.now())) { day = nd; render(); } return; }
-    if (t.hasAttribute('data-info')) { var inf = INFO[t.getAttribute('data-info')]; if (inf) openSheet('<h2>' + inf[0] + '</h2><p style="color:#C9CCD2;margin:0 0 14px">' + inf[1] + '</p><button class="btn sec" data-act="close">Cerrar</button>'); return; }
-    if (t.hasAttribute('data-del')) {
-      var id = t.getAttribute('data-del'); if (confirm('¿Borrar este entrenamiento?')) { S.wk = S.wk.filter(function (w) { return String(w.id) !== id; }); save(); recompute(); render(); } return;
+    if (view === 'home') {
+      h += header() + tabs();
+      if (flash) h += '<div class="card flash ' + flash.cls + '">' + flash.text + '</div>';
+      h += tab === 'overview' ? overview() : tab === 'sleep' ? sleepTab() : tab === 'recovery' ? recoveryTab() : strainTab();
+    } else {
+      if (flash) h += '<div class="card flash ' + flash.cls + '">' + flash.text + '</div>';
+      h += view === 'trends' ? trends() : view === 'journal' ? journal() : more();
     }
+    document.getElementById('app').innerHTML = h;
+    document.getElementById('fab').style.display = view === 'home' ? 'flex' : 'none';
+    Array.prototype.forEach.call(document.querySelectorAll('#nav button'), function (b) { b.classList.toggle('on', b.getAttribute('data-view') === view); });
+    var tm = document.getElementById('tMetric'); if (tm) tm.addEventListener('change', function (e) { trend.metric = e.target.value; render(); });
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-view],[data-tab],[data-nav],[data-act],[data-del],[data-wk],[data-go],[data-range],[data-jday],[data-ans],#fab');
+    if (!t) return;
+    if (t.id === 'fab') { fabSheet(); return; }
+    if (t.hasAttribute('data-view')) { view = t.getAttribute('data-view'); closeSheet(); flash = null; render(); window.scrollTo(0, 0); return; }
+    if (t.hasAttribute('data-tab')) { view = 'home'; tab = t.getAttribute('data-tab'); flash = null; render(); window.scrollTo(0, 0); return; }
+    if (t.hasAttribute('data-go')) { tab = t.getAttribute('data-go'); render(); window.scrollTo(0, 0); return; }
+    if (t.hasAttribute('data-nav')) { var nd = Engine.addDays(day, +t.getAttribute('data-nav')); if (nd <= today()) { day = nd; flash = null; render(); } return; }
+    if (t.hasAttribute('data-range')) { trend.range = +t.getAttribute('data-range'); render(); return; }
+    if (t.hasAttribute('data-jday')) { jday = t.getAttribute('data-jday'); render(); return; }
+    if (t.hasAttribute('data-ans')) { var p = t.getAttribute('data-ans').split(':'); S.journal[jday] = S.journal[jday] || {}; if (S.journal[jday][p[0]] === +p[1]) delete S.journal[jday][p[0]]; else S.journal[jday][p[0]] = +p[1]; save(); render(); return; }
+    if (t.hasAttribute('data-wk')) { wkSheet(t.getAttribute('data-wk')); return; }
+    if (t.hasAttribute('data-del')) { var id = t.getAttribute('data-del'); if (confirm('¿Borrar esta actividad?')) { S.wk = S.wk.filter(function (w) { return String(w.id) !== id; }); save(); closeSheet(); recompute(); render(); } return; }
     var a = t.getAttribute('data-act');
     if (a === 'close') closeSheet();
-    if (a === 'add') addWorkoutSheet();
+    if (a === 'add') addSheet();
+    if (a === 'start') startSheet();
+    if (a === 'stop') stopSheet();
+    if (a === 'dismiss') { S.dismissed[day] = (S.dismissed[day] || 0) + 1; save(); render(); }
+    if (a === 'go') { S.running = { type: document.getElementById('wType').value, start: Date.now() }; save(); closeSheet(); render(); }
+    if (a === 'finish' || a === 'discard') {
+      if (a === 'finish') {
+        var dur = Math.max(1, Math.round((Date.now() - S.running.start) / 60000));
+        S.wk.push({ id: Date.now(), type: S.running.type, start: S.running.start, dur: Math.min(600, dur), rpe: +document.getElementById('wRpe').value, notes: document.getElementById('wNotes').value.slice(0, 120) });
+      } else if (!confirm('¿Descartar esta actividad sin guardarla?')) return;
+      delete S.running; save(); closeSheet(); recompute(); render();
+    }
     if (a === 'saveWk') {
-      var st = Date.parse(document.getElementById('wStart').value), du = Math.round(+document.getElementById('wDur').value), rp = +document.getElementById('wRpe').value;
+      var st = Date.parse(document.getElementById('wStart').value), du = Math.round(+document.getElementById('wDur').value);
       if (isNaN(st) || !(du > 0 && du <= 600)) { alert('Revisá el inicio y la duración (1 a 600 min).'); return; }
-      S.wk.push({ id: Date.now(), type: document.getElementById('wType').value, start: st, dur: du, rpe: rp, notes: document.getElementById('wNotes').value.slice(0, 120) });
+      S.wk.push({ id: Date.now(), type: document.getElementById('wType').value, start: st, dur: du, rpe: +document.getElementById('wRpe').value, notes: document.getElementById('wNotes').value.slice(0, 120) });
       save(); closeSheet(); day = Engine.dayKey(st); recompute(); render();
     }
     if (a === 'saveCfg') {
-      S.cfg.age = +document.getElementById('cAge').value || 17; S.cfg.sex = document.getElementById('cSex').value;
-      S.cfg.hrmax = document.getElementById('cMax').value ? +document.getElementById('cMax').value : '';
-      S.cfg.sleepBase = +document.getElementById('cSleep').value || 9;
-      save(); recompute(); flash = { cls: 'ok', text: 'Datos guardados.' }; render();
+      S.cfg.name = document.getElementById('cName').value.slice(0, 30); S.cfg.age = +document.getElementById('cAge').value || 17; S.cfg.sex = document.getElementById('cSex').value;
+      S.cfg.hrmax = document.getElementById('cMax').value ? +document.getElementById('cMax').value : ''; S.cfg.sleepBase = +document.getElementById('cSleep').value || 9; S.cfg.wake = document.getElementById('cWake').value || '07:00';
+      save(); recompute(); flash = { cls: 'ok', text: 'Perfil guardado.' }; render();
     }
     if (a === 'export') {
       var blob = new Blob([JSON.stringify(S)], { type: 'application/json' }), url = URL.createObjectURL(blob), link = document.createElement('a');
-      link.href = url; link.download = 'pulso-datos-' + Engine.dayKey(Date.now()) + '.json'; document.body.appendChild(link); link.click(); link.remove();
+      link.href = url; link.download = 'pulso-datos-' + today() + '.json'; document.body.appendChild(link); link.click(); link.remove();
     }
     if (a === 'wipe') {
-      if (confirm('Esto borra todas tus mediciones, sueño y entrenamientos guardados en Pulso. No se puede deshacer. ¿Seguro?')) {
+      if (confirm('Esto borra todas tus mediciones, sueño, entrenamientos y diario guardados en Pulso. No se puede deshacer. ¿Seguro?')) {
         localStorage.removeItem(KEY); localStorage.removeItem('pulso_puente_v1'); S = load(); S.migrated = true; save(); recompute(); flash = { cls: 'ok', text: 'Datos borrados.' }; render();
       }
     }
   });
 
+  setInterval(function () { if (S.running && view === 'home' && tab === 'overview' && !document.getElementById('sheetBg').classList.contains('on')) render(); }, 30000);
   recompute();
   if (location.hash.indexOf('#d=') === 0) readHash(); else { save(); render(); }
 })();
 </script>
-</body>
-</html>
+</body></html>
